@@ -1,0 +1,74 @@
+<odoo>
+    <record id="salaire_view_tree" model="ir.ui.view">
+        <field name="name">Vue Liste salaire</field>
+        <field name="model">salaire</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="id_emp"/>
+                <field name="salaire_base"/>
+                <field name="salaire"/>
+                <field name="heure"/>
+                <field name="date"/>  
+                <!--<field name="id_dep"/>-->
+            </tree>
+        </field>
+    </record>
+    <record id="salaire_view_form" model="ir.ui.view">
+        <field name="name">Vue Formulaire salaire</field>
+        <field name="model">salaire</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="id_emp"/>
+                        <h2>
+                            <field name="id_emp"/>
+                        </h2>
+                    </div>
+                    <br/><br/>
+                    <notebook>
+                    <page string="INFORMATION SALAIRE">
+                    <group>
+                        <group string="Salaire et Heure">
+                            
+                            <field name="heure"/>
+                            <field name="heure_travaille"/>
+                            <field name="salaire_base"/>
+                            <field name="salaire"/>
+                            
+                            
+                        </group>
+                        <group string="Prime et Paiement">
+                            
+                            <field name="heure_semaine"/>
+                            <field name="date"/>
+                            <field name="prime"/>
+                            <field name="abscence"/>
+                            <field name="methode_paie"/>
+                            <field name="num" invisible="methode_paie !='bank_transfer'"/>
+                            
+                            
+                        </group>
+                    </group>
+                    </page>
+                    </notebook>
+                    <br/>
+                      
+                   
+
+                </sheet>
+                <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div>
+               <br/><br/>
+               
+            </form>
+        </field>
+    </record>
+    <record id="salaire_action" model="ir.actions.act_window">
+        <field name="name">Liste Des Salaires</field>
+        <field name="res_model">salaire</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+</odoo>

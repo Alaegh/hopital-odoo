@@ -1,0 +1,24 @@
+<odoo>
+    <record id="Historiqueabs_view_tree" model="ir.ui.view">
+        <field name="name">Historique d'abscence</field>
+        <field name="model">historique_abscence</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="id_emp"/>
+                <field name="type_abscence"/>
+                <field name="date_deb"/>
+                <field name="date_fin"/>
+                <field name="duree"/>
+                <field name="Raison"/>
+                <field name="absc"/>
+                <field name="mois"/>
+                <!--<field name="id_dep"/>-->
+            </tree>
+        </field>
+    </record>
+    <record id="Historiqueabs_action" model="ir.actions.act_window">
+        <field name="name">Historique d'abscence</field>
+        <field name="res_model">historique_abscence</field>
+        <field name="view_mode">tree</field> 
+    </record>
+</odoo>

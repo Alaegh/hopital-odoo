@@ -1,0 +1,112 @@
+<odoo>
+   
+    <data>
+     <record id="consultation_sequence" model="ir.sequence">
+      <field name="name">ReservationChambre Seq.</field>
+      <field name="code">reservation_chambre_seq</field>
+      <field name="prefix">RCH/-</field>
+      <field name="padding">5</field>    
+
+     </record>
+    </data>
+    <record id="dossier_view_form_inherit" model="ir.ui.view">
+        <field name="name">dossierForm Inherit</field>
+        <field name="model">dossierpatient</field>
+        <field name="inherit_id" ref="hopital_patient.dossier_view_form"/>
+        <field eval="2" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='test']" position="before">
+                <page string="CHAMBRE" >
+                    <field name="id_chambre_patient"/>
+                </page>
+            </xpath>
+        </field>
+   </record>
+    <data>
+        <record id="ir_cron_delete_reservation" model="ir.cron">
+            <field name="name">Delete Old reservation</field>
+            <field name="model_id" ref="model_reservation_chambre"/>
+            <field name="state">code</field>
+            <field name="code">model.reservation_unlink()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+            <field name="doall">False</field>
+        </record>
+    </data>
+    <data>
+        <record id="view_reservation_chambre_form" model="ir.ui.view">
+            <field name="name">reservation.chambre.form</field>
+            <field name="model">reservation_chambre</field>
+            <field name="arch" type="xml">
+                <form string="Réservation de Chambre">
+                    <sheet>
+                        <div class="oe_title">
+                        
+
+                         <h1>
+                        
+                         <field name="reference"   style="width:60%"/>
+                       
+                     
+                        </h1>
+                        <label for="patient_id" style="font-size:15px;"/>
+                        <h3>
+                            <field name="patient_id" class="oe_inline" style="width:50%"/>
+                        </h3>
+                    </div>
+                    <separator/>
+                        <group>
+                            
+                            <field name="id_dossier"/>
+                            <field name="date_debut"/>
+                            <field name="date_fin"/>
+                            <field name="prix_total" />
+                            <!-- <field name="nbr_place"/> -->
+                        </group>
+                        <notebook>
+                            <page string="Chambres Réservées">
+                                <field name="res_chambre_line">
+                                    <tree>
+                                        <field name="chambre_id"/>
+                                        <field name="status_chambre"/>
+                                        <field name="place_restant"/>
+                                        <field name="id_dep"/>
+                                        
+                                        <field name="chambre_confirmed" column_invisible='1'/>
+                                        <button name="action_confirm_salle" invisible="chambre_confirmed ==True "  string="Confirmer" type="object" class="btn btn-success oe_inline" confirm="Confirmer reservation"/>
+
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_reservation_chambre_tree" model="ir.ui.view">
+            <field name="name">reservation.chambre.tree</field>
+            <field name="model">reservation_chambre</field>
+            <field name="arch" type="xml">
+                <tree string="Réservations de Chambre">
+                    <field name="patient_id"/>
+                    <field name="chambre_id"/>
+                    <field name="date_debut"/>
+                    <field name="date_fin"/>
+                    
+                    <!-- <field name="nbr_place"/> -->
+                </tree>
+            </field>
+        </record>
+
+        <record id="reservation_chambre_action" model="ir.actions.act_window">
+            <field name="name">Réservations de Chambre</field>
+            <field name="res_model">reservation_chambre</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        
+    </data>
+</odoo>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_patient_appointment" name="Rendez-vous" web_icon="finance_facturation,/opt/odoo17/odoo17/custom-addons/vista_backend_theme/static/images/rendez-vous-medical.png"/>
+    <menuitem id="menu_patient_appointment_root" name="Demandes de Rendez-vous" parent="menu_patient_appointment" action="action_patient_appointment"/>
+
+</odoo>

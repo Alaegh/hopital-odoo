@@ -1,0 +1,55 @@
+<odoo>
+    <record id="sortie_view_tree" model="ir.ui.view">
+        <field name="name">sortie tree</field>
+        <field name="model">sortie</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date"/>
+                <field name="departement_id"/>
+
+                <field name="motif"/>
+                
+                <field name="montant" sum="Total"/>
+                <field name="date"/>
+                
+             
+                  
+            </tree>
+        </field>
+    </record>
+    <record id="sortie_view_form" model="ir.ui.view">
+    <field name="name">sortie tree</field>
+    <field name="model">sortie</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                
+                <group>
+                    <group>
+                        <field name="departement_id"/>
+                        <field name="motif"/>
+                        
+                        <field name="montant"/>
+                        <field name="date"/>
+                    </group>
+                    <group>
+                        <field name="date"/>
+                    </group>
+                   
+               </group>
+            </sheet>
+            <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div>
+        </form>
+    </field>
+ </record>
+    <record id="sortie_action" model="ir.actions.act_window">
+        <field name="name">Liste sortie</field>
+        <field name="res_model">sortie</field>
+        <field name="context">{'group_by':['departement_id']}</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+   
+</odoo>

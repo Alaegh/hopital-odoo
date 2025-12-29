@@ -1,0 +1,109 @@
+<odoo>
+    <!-- <data>
+        <record id="view_paiement_filter" model="ir.ui.view">
+            <field name="name">paiement.search</field>
+            <field name="model">paiement</field>
+            <field name="arch" type="xml">
+                <search string="Paiements">
+                    <field name="date_paie"/>
+                    <filter name="group_date" string="Date" date="date"/>
+                    <group expand="0" string="Group By..." name="groupby">
+                        
+                        <filter string="Date Paie" context="{'group_by':'date_paie:month'}"/>
+                    </group>
+                    
+                    
+                </search>
+            </field>
+        </record>
+    </data> -->
+    
+    <data>
+        <record id="factures_sequence" model="ir.sequence">
+            <field name="name">Paiement Seq.</field>
+            <field name="code">paiement_seq</field>
+            <field name="prefix">PAIE/-</field>
+            <field name="padding">5</field>
+        </record>
+    </data>    
+    <record id="seq_facture_order" model="ir.sequence">
+        <field name="name">Facture Reference</field>
+        <field name="code">factures</field>
+        <field name="prefix">FA</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="paiement_view_tree" model="ir.ui.view">
+        <field name="name">paiement tree</field>
+        <field name="model">paiement</field>
+        <field name="arch" type="xml">
+            <tree>
+            
+                
+                <field name="date_paie"/>
+                <field name="facture_id" />
+                <field name="patient_id" />
+                <field name="montant"/>
+                <field name="payment_method"/>
+                <field name="num_transaction"/>
+                <field name="status_check" widget="badge" decoration-success="status_check == 'confirmer'" decoration-info="status_check == 'en_cours'"  optional="show"/>
+
+                
+              
+                  
+            </tree>
+        </field>
+    </record>
+    <record id="paiement_view_form" model="ir.ui.view">
+    <field name="name">paiement tree</field>
+    <field name="model">paiement</field>
+    <field name="arch" type="xml">
+        <form>
+            <header>
+                       <field name="status_check" widget="statusbar"/>
+                       <button name="action_confirmer" string="Confirmer" type="object" class="btn btn-success" confirm="Confirmer le paiement" invisible='status_check == "confirmer"'/>
+       
+            </header>
+            <sheet>
+                    <div class="oe_title">
+                            <label for="reference"  style="font-size:20px;"/>
+                            <h1>
+                                <field name="reference"  style="width:60%"/>
+                            </h1>
+                            
+                    </div>                
+                <group>
+                   
+                    <group>
+                        <field name="date_paie"/>
+                        <field name="montant"/>
+                        <field name="payment_method"/>
+                        <field name="reference_paiement" invisible="payment_method != 'cheque' and payment_method != 'bank_transfer'"/>
+                        <field name="num_transaction"/>
+                        <field name="status_check"/>
+                    </group>
+                    <!-- <group>
+                        <field name="description_paiement"/>
+                        <field name="ids_medicament" widget="many2many_tags"/>
+                        <field name="id_pat"/>
+                        <field name="id_docteur"/>
+                    </group> -->
+                    <group>
+                    <field name="patient_id" />
+                   <field name="facture_id" /></group>
+               </group>
+            </sheet>
+            <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div>
+        </form>
+    </field>
+ </record>
+    <record id="paiement_action" model="ir.actions.act_window">
+        <field name="name">Liste paiement</field>
+        <field name="res_model">paiement</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+   
+</odoo>

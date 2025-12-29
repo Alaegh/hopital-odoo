@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="operation_salle" name="Operation et salle" web_icon="salle_operation,/opt/odoo17/odoo17/custom-addons/vista_backend_theme/static/images/salle-doperation.png"/>
+
+    <menuitem id="salle_menu" name="Salle" parent="operation_salle" action="salle_action"/>
+    <menuitem id="reservation_menu" name="Reservation Salle" parent="operation_salle" action="reservation_action"/>
+    <menuitem id="chambre_menu" name="Chambre" parent="operation_salle" action="chambre_action"/>
+    <menuitem id="operation" name="Operation" parent="operation_salle" action="operation_action"/>
+    <menuitem id="resv_ch" name="Reservation Chambre" parent="operation_salle" action="reservation_chambre_action"/>
+
+
+
+</odoo>

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_employe,employe,model_employe,,1,1,1,1
+access_departement,departement,model_departement,,1,1,1,1
+access_fonction,fonction,model_fonction,,1,0,0,1
+access_salaire,salaire,model_salaire,,1,1,1,1
+access_conge_abscence,conge_abscence,model_conge_abscence,,1,1,1,1
+access_historique_abscence,historique_abscence,model_historique_abscence,,1,0,0,0
+access_conge,conge,model_conge,,1,1,1,1
+access_congehistorique,congehistorique,model_conge_historique,,1,1,1,1

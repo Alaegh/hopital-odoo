@@ -1,0 +1,20 @@
+<odoo>
+    <menuitem id="Gestion_Stock" name="Gestion Stock" web_icon="hopital_stock,static/images/managment_stock.png" groups="hopital_patient.vendeur_group,Responsable_group,hopital_patient.docteur_group"/>
+    <menuitem id="fournisseur_menu" name="Fournisseur" parent="Gestion_Stock"  action="fournisseur_action" groups="Responsable_group"/>
+    <menuitem id="production_Stock" name="Production" parent="Gestion_Stock"/>
+    <menuitem id="operations_Stock" name="Operations" parent="Gestion_Stock"/>
+    <menuitem id="rapports_Stock" name="Rapports" parent="Gestion_Stock"/>
+
+
+    <menuitem id="medicament_menu" name="Medicament" parent="production_Stock"  action="medicament_action" groups="hopital_patient.vendeur_group,Responsable_group,,hopital_patient.docteur_group"/>
+    <menuitem id="equipement_menu" name="Equipement et Materiel" parent="production_Stock"  action="equipement_action" groups="Responsable_group"/>
+    <!-- <menuitem id="maintenance_menu" name="Maintenance" parent="production_Stock"  action="maintenance_action" groups="Responsable_group"/> -->
+    <menuitem id="emplacement_menu" name="Emplacement" parent="rapports_Stock"  action="emplacement_action" groups="hopital_patient.vendeur_group,Responsable_group"/>
+    <menuitem id="commande_menu" name="Commander" parent="operations_Stock"  action="commande_action" groups="Responsable_group"/>
+    <menuitem id="recu_menu" name="Reçus" parent="operations_Stock"  action="receptioncommande_action" groups="Responsable_group"/>
+    <menuitem id="interne_menu" name="Interne" parent="operations_Stock"  action="interne_action" groups="Responsable_group"/>
+    <menuitem id="mouvement_menu" name="Mouvement" parent="operations_Stock"  action="mouvement_action" groups="Responsable_group"/>
+    <menuitem id="stock_menu" name="Stock" parent="rapports_Stock"  action="stock_quan_emplacement_action" groups="hopital_patient.vendeur_group,Responsable_group"/>
+    <menuitem id="sortie_menu" name="Sortie" parent="operations_Stock"  action="sortiemedi_action" groups="Responsable_group"/>
+
+</odoo>

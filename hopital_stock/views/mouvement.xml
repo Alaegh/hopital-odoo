@@ -1,0 +1,27 @@
+<odoo>
+    <record id="mouvement_view_tree" model="ir.ui.view">
+        <field name="name">mouvement Tree</field>
+        <field name="model">mouvement</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="status=='cancelled'">
+                <field name="id_mov"/>
+                <field name="type_movement"/>
+                <field name="type_produit"/>
+                <field name="date_commande"/>
+
+                <field name="date_movement"/>
+                <field name="status" decoration-success="status=='done'" decoration-danger="status=='cancelled'" decoration-info="status in ('draft','pret')" widget="badge"/>
+
+            </tree>
+        </field>
+    </record>
+
+    
+    <record id="mouvement_action" model="ir.actions.act_window">
+        <field name="name">Liste mouvement</field>
+        <field name="res_model">mouvement</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+</odoo>

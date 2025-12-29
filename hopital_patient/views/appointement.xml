@@ -1,0 +1,118 @@
+<odoo>
+    <record id="rendez_vous_tree" model="ir.ui.view">
+        <field name="name">Vue Liste Rendez_vous</field>
+        <field name="model">appointement</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="id_pat"/>
+                <field name="docteur"/>
+                <field name="type_appointment"/>
+                <field name="date_today"/>
+                <field name="date_appointment"/>
+                <field name="description"/>
+                <field name="state" decoration-success="state=='done'" decoration-danger="state=='canceled'" decoration-primary="state=='confirmed'" decoration-info="state in ('draft')" widget="badge"/>
+                <button name="action_cancel" string="Annuler" type="object" class="btn btn-danger" confirm="vous etes sur de annuler la commande" invisible="state=='canceled' or state=='done' or state=='confirmed' "/>
+
+            </tree>
+        </field>
+    </record>
+ <record id="Rendez_vous_view_form" model="ir.ui.view">
+    <field name="name">Rendez_vous form</field>
+    <field name="model">appointement</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+             <widget name="web_ribbon" title="cancelled" bg_color="text-bg-danger" invisible="state != 'canceled'"/>
+             <widget name="web_ribbon" title="done" bg_color="text-bg-success" invisible="state != 'done'"/>
+
+            <header>
+
+            <field name="state" widget="statusbar"/>
+           
+
+
+
+              </header>
+              <br/><br/>
+
+              <div invisible="create_date==False or type_appointment=='consultation' or state=='done' or state=='confirmed'" class="alert alert-warning alert-dismissible fade show" role="alert">
+                <strong>WARNING!!!</strong> Un traitement a été créé. Veuillez ajouter les médicaments et le type de traitement nécessaires au traitement. C'EST OBLIGATOIRE
+                
+                </div>
+         
+             
+                <div class="oe_title">
+                  <label for="id_pat"/>
+                    <h1>
+                        
+                        <field name="id_pat"/>
+                        <field name="create_date" invisible="1"/>
+                       
+                     
+                    </h1>
+                </div>
+
+                <br/><br/>
+                   <notebook>
+                   <page string="LES INFORMATIONS">
+                <group>
+                    <group string="TYPE ">  
+                         <field name="docteur"/>  
+                        <field name="type_appointment"/>
+                     
+                        <field name="duree" invisible="type_appointment!='traitement'"/>                                        
+                        <field name="date_today"/>
+                       
+                        
+                    </group>  
+                    <group string="DETAILS">
+                         <field name="description"/>
+                         <field name="date_appointment"/> 
+                         <field name="prix"/>
+                         <field name="id_dossier"/>
+                    </group>
+                    
+               </group>
+               </page>
+               </notebook>
+              
+            
+            </sheet>
+        <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div>
+        </form>
+    </field>
+ </record>
+    <record id="appointement_view_calendar" model="ir.ui.view">
+        <field name="name">Vue Calendrier appointement</field>
+        <field name="model">appointement</field>
+        <field name="arch" type="xml">
+            <calendar string="appointement" date_start="date_appointment" >
+                <field name="docteur"/>
+            </calendar>
+        </field>
+    </record>
+
+    
+    <record id="Rendez_vous_action" model="ir.actions.act_window">
+        <field name="name">Liste Rendez_vous</field>
+        <field name="res_model">appointement</field>
+        <field name="view_mode">calendar,tree,form</field>   
+       
+    </record>
+    <data noupdate="1">
+        <record id="ir_cron_update_appointments" model="ir.cron">
+            <field name="name">Mettre à jour les rendez-vous et consultations</field>
+            <field name="model_id" ref="model_appointement"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_update_appointments()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+    
+</odoo>

@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_salle,salle,model_salle,,1,1,1,1
+access_resev,reservation,model_reservation_salle,,1,1,1,1
+access_resev1,reservation,model_reservation_salle_line,,1,1,1,1
+access_operation,operation,model_operation,,1,1,1,1
+access_chambre,chambre,model_chambre,,1,1,1,1
+access_resch,reservationch,model_reservation_chambre,,1,1,1,1
+access_reschl,reservationchl,model_reservation_chambre_line,,1,1,1,1
+access_equipement_line,equipement_line,model_equipement_line,,1,1,1,1
+
+
+
+
+

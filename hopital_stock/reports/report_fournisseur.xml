@@ -1,0 +1,206 @@
+<odoo>
+    
+  <record id="paperformat_scrap_reports" model="report.paperformat">
+        <field name="name">Custom Report Format</field>
+        <field name="default" eval="True"/>
+        <field name="format">custom</field>
+        <field name="page_height">200</field>
+        <field name="page_width">293</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">5</field>    
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field> <!-- Adjust DPI for better print quality -->
+        <field name="disable_shrinking" eval="False"/> <!-- Enable shrinking if needed -->
+   </record>
+ <template id="commande_fournisseur_report_template">
+      <t t-call="web.html_container">
+          <t t-foreach="docs" t-as="rec">
+           <head>
+                 <meta charset="UTF-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+                <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous"/>
+                <title>Document</title>
+                
+                <style>
+                    @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&amp;display=swap');
+                    <!-- body {
+                        background: #ccc;
+                        padding: 30px;
+                        font-size: 0.6em;
+                    } -->
+                    .
+
+                    h6 {
+                        font-size: 1em;
+                    }
+
+                    .container {
+                        width: 21cm;
+                        min-height: 29.7cm;
+                    }
+
+                    <!-- .invoice {
+                        background: #fff;
+                        width: 100%;
+                        padding: 50px;
+                    } -->
+
+                    .logo {
+                        width: 4cm;
+                         translate:0 -100px;
+                       
+                    }
+                    
+                    .document-type {
+                        text-align: right;
+                        color: #444;
+                    }
+
+                    .conditions {
+                        font-size: 0.7em;
+                        color: #666;
+                    }
+
+                    .bottom-page {
+                        font-size: 0.7em;
+                    }
+                    .text-right{
+                        margin-right:20px;
+                        float:right;
+                    }
+                    .barcode{
+                        position:relative;
+                        left:40;
+                    }.Status{
+                         font-family: "Merriweather", serif;
+                         font-weight: 300;
+                         font-style: normal;
+                         font-size:1.2em;
+                    }
+                    .col-5{
+                        translate:0 -200px;
+                    }
+                   
+                </style>
+            </head>
+            <!-- Début de la section body -->
+            <body>
+                <div class="container" size="A4">
+                    <div class="invoice">
+                        <div class="row">
+                            <div class="col-7">
+                                <img src="https://marketplace.canva.com/EAFBb6P4OLs/1/0/1600w/canva-red-blue-simple-logo-hbl5vlZh180.jpg" class="logo"/>
+                            </div>
+                            <div class="col-5">
+                                <p class="text-right"></p>
+                                <span class="barcode" t-field="rec.reference" t-options="{'widget':'barcode', 'width':230, 'height':50}" />
+                         </div>
+                        </div>
+                          <div class="row">
+                            <div class="col-7">
+                                <p class="addressMySam">
+                                    <strong>Hopital Alae Ben Abdellah</strong><br/>
+                                    8 avenue Hassan 2<br/>
+                                    81150 addarissa
+                                </p>
+                            </div>
+                            <div class="col-5">
+                                <br/><br/><br/>
+                                <p class="addressDriver">
+                                    <strong>Société <t t-esc="rec.id_fournisseur.nom_fornisseur"/></strong><br/>
+                                    Adresse: <em><t t-esc="rec.id_fournisseur.adresse"/></em><br/>
+                                    Ville: <em><t t-esc="rec.id_fournisseur.ville"/></em><br/>
+                                    Email: <em><t t-esc="rec.id_fournisseur.mail"/></em><br/>
+                                    Telephone: <em><t t-esc="rec.id_fournisseur.telephone"/></em><br/>
+                                </p>
+                            </div>
+                        </div>
+                        <br/>
+                        <br/>
+                        <h6><strong><t t-esc="rec.reference" /></strong> faite au date<span> <t t-esc="rec.date_commande" /></span></h6>
+                        <br/>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>type_produit</th>
+                                    <th>Produit</th>
+                                    <th>Quantité</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                            <t t-if="rec.type_produit == 'medicament'">
+                                <t t-foreach="rec.ids_commande" t-as="commande">
+                                    <tr>
+                                        
+                                         <td>
+                                         <span><t t-esc="commande.id_medicament.ref"/></span>
+                                       </td>
+                                  
+                                        <td> <span><t t-esc="rec.type_produit"/></span> </td>
+                                        <td> <span><t t-esc="commande.id_medicament.nom"/></span> </td>
+                                        <td> <span><t t-esc="commande.quantite"/></span> </td>
+                                        
+                                    </tr>
+                                     </t>
+                                   
+                                </t>
+                           
+                            <t t-else="">
+                                <t t-foreach="rec.ids_commande" t-as="commande">
+                                    <tr>
+                                        
+                                         <td>
+                                         <span><t t-esc="commande.id_equipement.ref"/></span>
+                                       </td>
+                                  
+                                        <td> <span><t t-esc="rec.type_produit"/></span> </td>
+                                        <td> <span><t t-esc="commande.id_equipement.nom_equipement"/></span> </td>
+                                        <td> <span><t t-esc="commande.quantite"/></span> </td>
+                                      
+                                    </tr>
+                                     </t>
+                                     
+                                </t>
+                            
+                            </tbody>
+                        </table>
+                        <br/><br/>
+                      
+
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+
+                        <p class="bottom-page text-right">
+                            Hopital Alae Ben Abdellah SAS - N° SIRET 81754802700017 RCS ALBI<br/>
+                            8, avenue de la Martelle - 81150 TERSSAC 06 32 97 00 22 - www.mysam.fr<br/>
+                            Code APE 6312Z - N° TVA Intracom. FR 63 817548027<br/>
+                            <!--IBAN FR76 1470 7034 0031 4211 7882 825 - SWIFT CCBPFRPPMTZ-->
+                        </p>
+                        
+                    </div>
+                </div>
+            </body>
+                   
+            <!-- Fin de la section body -->
+       </t>
+    </t>
+</template>
+
+<record id="fournisseur_report" model="ir.actions.report">
+    <field name="name">commande fournisseur PDF</field>
+    <field name="model">commande</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="binding_model_id" ref="model_commande"/>
+    <field name="binding_type">report</field>
+    <field name="report_name">hopital_stock.commande_fournisseur_report_template</field>
+</record>
+
+</odoo>

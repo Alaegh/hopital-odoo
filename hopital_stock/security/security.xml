@@ -1,0 +1,10 @@
+<odoo>
+ <record id="stock_category" model="ir.module.category">
+   <field name="name">Role</field>
+ </record>
+ <record id="Responsable_group" model="res.groups">
+   <field name="name">Responsable</field>
+   <field name="category_id" ref="hopital_stock.stock_category"/>
+ </record>
+
+</odoo>

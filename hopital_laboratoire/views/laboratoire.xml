@@ -1,0 +1,72 @@
+<odoo>
+    <record id="laboratoire_view_tree" model="ir.ui.view">
+        <field name="name">laboratoire tree</field>
+        <field name="model">laboratoire</field>
+        <field name="arch" type="xml">
+            <tree>
+            
+                <field name="nom_laboratoire"/>
+                <field name="adresse"/>
+                <field name="telephone"/>
+                <field name="ville"/>
+                <field name="mail"/>
+                <field name="specialite"/>
+                <field name="equipement_dispo"/>
+                <field name="horaire_ouverture"/>
+                <field name="status_certification"/>
+                <field name="nombre_personne_labo"/>
+                <field name="responsable_laboratoire"/>
+              
+
+
+               
+                    
+            </tree>
+        </field>
+    </record>
+    <record id="laboratoire_view_form" model="ir.ui.view">
+    <field name="name">laboratoire Tree</field>
+    <field name="model">laboratoire</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <div class="oe_title">
+                  <label for="nom_laboratoire"/>
+                    <h3>
+                        <field name="nom_laboratoire" />
+                    </h3>
+                </div>
+                <br/><br/>
+                <group>
+                    <group>
+                        <field name="adresse"/>
+                        <field name="telephone"/>
+                        <field name="ville"/>
+                        <field name="mail" />
+                        <field name="status_certification" />
+                        
+                    </group>
+                    <group>
+                        <field name="specialite"/>
+                        <field name="equipement_dispo"/>
+                        <field name="horaire_ouverture"/>
+                        <field name="nombre_personne_labo"/>
+                        <field name="responsable_laboratoire"/>
+                        
+                    </group>
+                    <group>
+                    
+                    </group>
+                </group>
+               
+            </sheet>
+        </form>
+    </field>
+</record>
+    <record id="laboratoire_action" model="ir.actions.act_window">
+        <field name="name">Liste laboratoire</field>
+        <field name="res_model">laboratoire</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+   
+</odoo>

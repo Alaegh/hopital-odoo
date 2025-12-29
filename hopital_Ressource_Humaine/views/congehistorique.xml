@@ -1,0 +1,89 @@
+<odoo>
+    <record id="congehistorique_view_tree" model="ir.ui.view">
+        <field name="name">Liste des congés historique</field>
+        <field name="model">conge_historique</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="id_emp"/>
+                <field name="type_abscence"/>
+                <field name="date_deb"/>
+                <field name="date_fin"/>
+                <field name="jours" />
+                <field name="remplacant"/>
+                
+                <field name="status" decoration-success="status=='approved'" decoration-danger="status=='rejected'" decoration-info="status in ('draft')" widget="badge"/>
+                <!--<field name="id_dep"/>-->
+                <field name="raison_reject" invisible="status=='approved'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="congehistorique_view_form" model="ir.ui.view">
+        <field name="name">Vue Formulaire conge</field>
+        <field name="model">conge_historique</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Rejecté" bg_color="text-bg-danger" invisible="status != 'rejected'"/>
+                    <widget name="web_ribbon" title="Approuvé" bg_color="text-bg-success" invisible="status != 'approved'"/>
+                    <header>
+                    <field name="status" widget="statusbar"/>
+                    
+                    </header>
+                    <br/><br/>
+                    <div class="oe_title">
+                     <label for="id_emp" /><br/><br/>
+                       <h2>
+                           <field name="id_emp" readonly="status=='approved' or status=='rejected'"/>
+                      </h2>  
+                   </div>
+                    
+                
+                    
+                    <br/><br/>
+                    <notebook>
+                     <page string="LES INFORMATIONS DE CONGE">
+                    <group>
+                        <group string="TYPE">
+                            <field name="type_abscence" readonly="status=='approved' or status=='rejected'"/>
+                            <field name="remplacant" readonly="status=='approved' or status=='rejected'"/>
+                          
+                            
+                           
+
+                            
+                            
+                            
+                        </group>
+                        <group string="INTERVALLE DE CONGE">
+                            <field name="date_deb" 
+                            readonly="status=='approved' or status=='rejected'"
+                            />
+                            <field name="date_fin" readonly="status=='approved' or status=='rejected'"/>
+                            <field name="jours" />
+                            
+                        </group>
+                    </group>
+                    
+                     
+                  </page>
+                  </notebook> 
+
+                </sheet>
+                <group>
+               <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="message_ids"/>
+                </div>
+                </group>
+
+
+           </form>
+       </field>
+    </record>
+
+    <record id="congehistorique_action" model="ir.actions.act_window">
+        <field name="name">Liste des congés</field>
+        <field name="res_model">conge_historique</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+</odoo>

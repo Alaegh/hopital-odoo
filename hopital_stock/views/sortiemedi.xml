@@ -1,0 +1,25 @@
+<odoo>
+    <!-- Define a view to display consultations in a tree format -->
+    <record id="sortiemedi_view_tree" model="ir.ui.view">
+        <field name="name">sortiemedi Tree</field>
+        <field name="model">sortiemedi</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="ref"/>
+                <field name="patient"/>
+                <field name="medicament"/>
+                <field name="quantite"/>
+                <field name="date" />
+                <field name="date_mouvement" />          
+            </tree>
+        </field>
+    </record>
+
+    
+    <record id="sortiemedi_action" model="ir.actions.act_window">
+        <field name="name">Liste sortie</field>
+        <field name="res_model">sortiemedi</field>
+        <field name="view_mode">tree</field>
+       
+    </record>
+</odoo>

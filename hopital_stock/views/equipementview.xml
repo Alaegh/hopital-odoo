@@ -1,0 +1,139 @@
+<odoo>
+    <record id="equipement_view_tree" model="ir.ui.view">
+        <field name="name">equipement tree</field>
+        <field name="model">equipement_et_materiel</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="nom_equipement"/>
+                <field name="description"/>
+                <field name="date_achat"/> 
+                <field name="telephone"/>
+                <field name="num_serie"/>
+                <field name="prix"/>  
+                <field name="etat"/>
+                <field name="dep_id"/>
+                <field name="fournisseur_id"/>
+                  
+            </tree>
+        </field>
+    </record>
+    <record id="equipement_view_form" model="ir.ui.view">
+    <field name="name">Equipement Tree</field>
+    <field name="model">equipement_et_materiel</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                 <div class="oe_title" style="width:100%" >
+                     <label for="image" style="font-size:20px;"/><br/><br/>
+                       <h1>
+                            <field name="image" widget="image"  style="width:100px;height:100px;border:1px solid #dee2e6 "/>
+                          
+                           <field name="priority" widget="priority" class="mr-3" style="margin-right:20px;margin-left:60px"/>  
+                           <field name="nom_equipement" placeholder="EXEMPLE: Nom Equipement" style="width:68%;"/>
+                           
+                      </h1>
+                      
+                        
+                         
+                        
+                   </div>
+                <br/>
+                <notebook>
+                 <page string="informations générales">
+                <group>
+                    <group string="info.equipement">
+                        <field name="fournisseur_id"/>
+                        <field name="telephone"/>
+                        <field name="description"/>
+                        <field name="dep_id"/>
+                        <field name="etat"/>
+                        <field name="date_achat"/>
+                        <field name="num_serie"/>
+                        
+
+                        
+                    </group>
+                    <group string="quantité">
+                         <field name="ref"/>
+                        <field name="code"/>
+                        
+                        <field name="stock_dispo"/>
+                        <field name="prix"/>
+                        
+                       
+                        
+                    </group>
+                    
+                </group>
+                <br/>
+                <group string="Note interne">
+                <field name="note" placeholder="cette note est uniquement à des fins internes"/>
+                </group>
+                </page>
+                <page string="Inventaire">
+                <group string="LOGISTIQUE">
+                  <field name="responsable" style="width:50%"/>
+                   <field name="poid" style="width:10%;"/>
+                  <field name="volume" style="width:10%"/>
+                  <field name="stock_ids"/>
+
+                </group>
+                
+                
+                </page>
+                </notebook>
+
+                <br/>
+                
+            </sheet>
+              <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                </div>
+        </form>
+    </field>
+</record>
+<record id="view_equipement_kanban" model="ir.ui.view">
+    <field name="name">equipement.kanban</field>
+    <field name="model">equipement_et_materiel</field>
+    <field name="arch" type="xml">
+        <kanban sample="1">
+            <field name="nom_equipement"/>
+            <field name="num_serie"/>
+            <field name="stock_dispo"/>
+            <field name="image"/>
+            <templates>
+                <t t-name="kanban-box">
+                    <div class="oe_kanban_card oe_kanban_global_click">
+                        <div class="o_kanban_image me-1">
+                            <img t-att-src="kanban_image('equipement_et_materiel','image', record.id.raw_value)" alt="Product" class="o_image_64_contain"/>                                </div>
+                        <div class="oe_kanban_details">
+                            <div class="o_kanban_record_top mb-0">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="nom_equipement"/>
+                                    </strong>
+                                </div>
+                                <field name="priority" widget="priority"/>
+                            </div>
+                            <div class="mt-1">
+                                Num_Series: <field name="num_serie" />
+                            </div>
+                            <div>
+                                Stock: <field name="stock_dispo" widget="statinfo"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+<record id="equipement_action" model="ir.actions.act_window">
+    <field name="name">Liste d'équipement et de matériel</field>
+    <field name="res_model">equipement_et_materiel</field>
+    <field name="view_mode">kanban,tree,form</field> 
+</record>
+
+</odoo>

@@ -1,0 +1,89 @@
+<odoo>
+    <!-- Define a view to display consultations in a tree format -->
+    <record id="maintenance_view_tree" model="ir.ui.view">
+        <field name="name">maintenance Tree</field>
+        <field name="model">maintenance</field>
+        <field name="arch" type="xml">
+            <tree>
+               
+                <field name="description"/>
+                <field name="type_main"/>
+                
+                <!--<field name="docteur"/>-->
+      
+                <field name="priorite"/>
+                <field name="date_fin"/>
+                <field name="type_technicien"/>
+                <field name="prix_maintenance"/>
+                <field name="id_equi"/>
+                
+                 
+            </tree>
+        </field>
+    </record>
+<record id="maintenance_view_form" model="ir.ui.view">
+    <field name="name">maintenance tree</field>
+    <field name="model">maintenance</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+             
+                
+                   <div class="oe_title">
+                     <label for="id_equi" style="font-size:20px;"/>
+                       <h1>
+                           <field name="priority" widget="priority" class="mr-3" style="margin-right:20px;"/>  
+                           
+                           <field name="id_equi" />
+                      </h1>
+                   </div>
+                <br/>
+
+                <notebook>
+                <page string="LES INFORMATIONS">
+                <group>
+                    <group string="INFO.MAINTENANCE" >
+                        <field name="description"/>                         
+                        <field name="type_main"/>
+                        <field name="type_technicien" widget="radio"/>
+                        <field name="technicien1" invisible="type_technicien !='externe' "/>
+                        <field name="societe_technicien" invisible="type_technicien !='externe' "/>
+                        <!--<field name="id_tech" invisible="type_technicien !='interne' "/>-->
+
+                        
+
+                        
+                    </group>
+                    <group  string="INFO. DATES/PRIX">
+
+                        <field name="date_debut"/> 
+                        <field name="date_fin"/>       
+                        <field name="prix_maintenance"/>
+                        
+                       
+                    </group>
+                    
+               </group>
+                 <br/>
+                <group string="Note interne">
+                
+                <field name="note" placeholder="cette note est uniquement à des fins internes"/>
+                </group>
+              </page>
+              </notebook>
+            </sheet>
+        <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div>
+        </form>
+    </field>
+ </record>
+    
+    <record id="maintenance_action" model="ir.actions.act_window">
+        <field name="name">Liste maintenance</field>
+        <field name="res_model">maintenance</field>
+        <field name="view_mode">tree,form</field>
+       
+    </record>
+</odoo>

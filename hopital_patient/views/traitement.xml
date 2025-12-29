@@ -1,0 +1,161 @@
+<odoo>
+    <record id="traitement_view_tree" model="ir.ui.view">
+        <field name="name">traitement tree</field>
+        <field name="model">traitement</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="statut=='cancelled'">
+                <field name="priority" />  
+                <field name="reference"/>
+                <field name="date_traitement"/>
+                <field name="type_de_traitement"/>
+                <field name="duree_traitement"/>
+                <field name="description_traitement"/>
+                <field name="id_pat"/>
+                 <!--<field name="ids_medicament"/> -->
+                <field name="id_docteur"/>
+                <field name="statut" decoration-success="statut=='done'" decoration-danger="statut=='cancelled'" decoration-info="statut in ('brouillon','confirmer')" widget="badge"/>
+                
+                  
+            </tree>
+        </field>
+    </record>
+    <record id="traitement_view_form" model="ir.ui.view">
+    <field name="name">traitement tree</field>
+    <field name="model">traitement</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+             
+             <widget name="web_ribbon" title="cancelled" bg_color="text-bg-danger" invisible="statut != 'cancelled'"/>
+             <widget name="web_ribbon" title="done" bg_color="text-bg-success" invisible="statut != 'done'"/>
+
+            <header>
+
+            <field name="statut" widget="statusbar"/>
+            <button name="action_annule" string="Annuler" type="object" class="btn btn-danger" confirm="vous etes sur de annuler la commande" invisible="statut=='cancelled' or statut=='done' "/>
+
+
+
+              </header>
+                <div class="oe_title">
+                     <label for="reference" style="font-size:20px;"/><br/><br/>
+                       <h1>
+                           <field name="priority" widget="priority" class="mr-3" style="margin-right:20px;"/>  
+                           <field name="reference" style="width:60%"/>
+                      </h1>  
+                   </div>
+                <notebook>
+                <page string="LES INFORMATIONS">
+                <group>
+                
+                    <group string="PATIENT">
+                        <field name="id_pat"/>
+                        <field name="id_docteur"/>
+                        <field name="description_traitement"/>
+                        <field name="type_de_traitement"/>
+                         <!--<field name="ids_medicament" widget="many2many_tags"/>-->
+                        <field name="id_dossier"/>
+                        
+                        
+                    </group>
+                    <group string="CRENEAU">
+                        <field name="date_traitement"/>
+                        <field name="date_fin"/>
+                        <field name="prochaine_planif" invisible="statut=='done' "/>
+                        <field name="duree_traitement" invisible="statut=='done'  "/>
+                        <field name="prix_traitement"/>
+                        <field name="Nom" invisible="type_de_traitement!='autre'"/>
+                        
+                        
+                    </group>
+                    <group >
+                        
+                    </group>
+                    <group >
+                        <div style="width:400px;">
+                            
+                            <button name="action_reservation" string="Reserver Salle" type="object" class="btn btn-success oe_inline" invisible="statut=='done'"/>
+                    </div>
+                    </group>
+                    
+               </group>
+               </page>
+                 
+                
+                 
+                 
+             
+              
+
+               <page string="MEDICAMENTS">
+                        <field name="taritement_medicament_line_ids"  >
+                             
+                             <tree editable="bottom" >
+                                  <field name="medicament_id"/>
+                                  <field name="quantity"/>
+                                  <field name="emplacement_id"/>
+                                  <field name="quantite_medicament"/>
+ 
+                                  
+                             </tree>
+                             
+                        </field>
+                 </page>
+                 
+                
+                 
+                 
+              </notebook>
+              
+
+           </sheet>
+             <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+             </div>
+        </form>
+    </field>
+ </record>
+    <record id="traitement_action" model="ir.actions.act_window">
+        <field name="name">Liste traitement</field>
+        <field name="res_model">traitement</field>
+        <field name="view_mode">calendar,tree,form</field> 
+    </record>
+    <record id="traitement_view_calendar" model="ir.ui.view">
+        <field name="name">Vue Calendrier traitement</field>
+        <field name="model">traitement</field>
+        <field name="arch" type="xml">
+            <calendar string="traitement" date_start="date_traitement" color="statut" event_open_popup="true" js_class="planning_calendar">
+                <field name="id_docteur"/>
+                <field name="statut"/>
+            </calendar>
+        </field>
+    </record>
+
+    <data>
+   <record id="traitement_sequence" model="ir.sequence">
+     <field name="name">traitement Seq.</field>
+     <field name="code">traitement_seq</field>
+     <field name="prefix">TRAIT/-</field>
+     <field name="padding">5</field>    
+
+    </record>
+  </data>
+  <data noupdate="1">
+
+        <!-- Cron job to update the status of treatments -->
+        <record id="ir_cron_update_traitement" model="ir.cron">
+            <field name="name">Update Traitement Status</field>
+            <field name="model_id" ref="model_traitement"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_update_traitement()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="active" eval="True"/>
+        </record>
+
+    </data>
+
+</odoo>

@@ -1,0 +1,130 @@
+<odoo>
+    <record id="employe_view_tree" model="ir.ui.view">
+        <field name="name">employe tree</field>
+        <field name="model">employe</field>
+        <field name="arch" type="xml">
+            <tree>
+            
+                <field name="nom_personne"/>
+                <field name="prenom_personne"/>
+                <field name="type_employe"/>
+                <field name="sexe"/>
+                <field name="adresse"/>
+                <field name="ville"/>
+                <field name="telephone"/>
+                <field name="email"/>
+                <field name="date_embauche"/>
+               
+               
+                    
+            </tree>
+        </field>
+    </record>
+     <record id="employe_view_form" model="ir.ui.view">
+        <field name="name">Vue Formulaire employe</field>
+        <field name="model">employe</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                     <field name="image" widget="image"  style="width:100px;height:110px;border:1px solid #dee2e6;translate:10px "/>
+
+                    
+                    <br/><br/><br/>
+                    <notebook>
+                     <page string="LES INFORMATIONS">
+                    <group>
+                        <group>
+                            <field name="nom_personne"/>
+                           <field name="sexe" widget="radio"/>
+                           <field name="ville"/>
+                            <field name="telephone"/>
+                            <field name="id_dep"/>
+                            <field name="date_embauche"/>
+                            <field name="diplome"/>
+                            <field name="specialite"/>
+                            <field name="annee_graduation"/>
+                            
+                           
+
+                            
+                            
+                            
+                        </group>
+                        <group>
+                            <field name="prenom_personne"/>
+                            <field name="adresse" />
+                            <field name="email"/>
+                            <field name="type_employe"/>
+                            <field name="num_licence"/>
+                            <field name="lieu_formation"/>
+                            <field name="experience"/>
+                            <field name="fonction"/>
+                            <field name="horaire_dispo"/>
+                        </group>
+                    </group>
+                    
+                     
+                  </page>
+                  </notebook> 
+
+                </sheet>
+                <group>
+               <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="message_ids"/>
+                </div>
+                </group>
+
+
+           </form>
+       </field>
+    </record>
+    <record id="view_employe_kanban" model="ir.ui.view">
+    <field name="name">employe.kanban</field>
+    <field name="model">employe</field>
+    <field name="arch" type="xml">
+      <kanban sample="1">
+            <field name="fullname"/>
+            <field name="type_employe"/>
+            <field name="id_dep"/>
+            <field name="telephone"/>
+            <field name="image"/>
+            <templates>
+                <t t-name="kanban-box">
+                    <div class="oe_kanban_card oe_kanban_global_click">
+                        <div class="o_kanban_image me-1">
+                            <img t-att-src="kanban_image('employe','image', record.id.raw_value)" alt="Product" class="o_image_64_contain"/>                                </div>
+                        <div class="oe_kanban_details">
+                            <div class="o_kanban_record_top mb-0">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="fullname"/>
+                                    </strong>
+                                </div>
+                            </div>
+                           
+                            
+                            
+                            <div class="mt-1">
+                               <strong> Departement:</strong> <field name="id_dep" />
+                            </div>
+                            <strong> Specialité(e):</strong> <field name="specialite" />
+                            <div>
+                               <strong> Telephone:</strong> <field name="telephone" />
+                            </div>
+                               
+                            
+                        </div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+    <record id="employe_action" model="ir.actions.act_window">
+        <field name="name">Liste Des Employés</field>
+        <field name="res_model">employe</field>
+        <field name="view_mode">kanban,tree,form</field> 
+    </record>
+   
+</odoo>

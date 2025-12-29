@@ -1,0 +1,18 @@
+<odoo>
+    <menuitem id="Gestion_RH" name="Gestion Ressource Humaine (RH)" web_icon="hopital_Ressource_Humaine,static/images/icon_rh.png" groups="RH_group"/>
+    <menuitem id="Employe_RH" name="Employe et Salaire" parent="Gestion_RH"/>
+    <menuitem id="departement_RH" name="Départements" parent="Gestion_RH"/>
+    <menuitem id="abs_RH" name="Congés et Abscences" parent="Gestion_RH"/>
+    <menuitem id="histo_RH" name="Historiques" parent="Gestion_RH"/>
+
+    <menuitem id="employe_menu" name="Employe" parent="Employe_RH"  action="employe_action"/>
+    <menuitem id="departement_menu" name="Departement" parent="departement_RH"  action="department_action"/>
+    <menuitem id="fonction_menu" name="Fonction" parent="Employe_RH"  action="fonction_action"/>
+    <menuitem id="salaire_menu" name="Salaire" parent="Employe_RH"  action="salaire_action"/>
+    <menuitem id="abscence_menu" name="Abscence Employé" parent="abs_RH"  action="conge_abscence_action"/>
+    <menuitem id="conge_menu" name="Congé Employé " parent="abs_RH"  action="conge_action"/>
+    <menuitem id="conge_histo_menu" name="Congé Historique " parent="histo_RH"  action="congehistorique_action"/>
+    <menuitem id="historique_menu" name="Historique d'abscence" parent="histo_RH"  action="Historiqueabs_action"/>
+
+
+</odoo>

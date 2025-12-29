@@ -1,0 +1,48 @@
+<odoo>
+    <record id="tarification_view_tree" model="ir.ui.view">
+        <field name="name">Tarification tree</field>
+        <field name="model">tarification</field>
+        <field name="arch" type="xml">
+            <tree>
+            
+                <field name="nom_service"/>
+                <field name="tarif"/>
+                
+               
+                  
+            </tree>
+        </field>
+    </record>
+    <record id="tarification_view_form" model="ir.ui.view">
+    <field name="name">Tarification tree</field>
+    <field name="model">tarification</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                
+                <group>
+                    <group>
+                        <field name="nom_service"/>
+                       
+                    </group>
+                    <group>
+                        <field name="tarif"/>
+                        
+                    </group>
+                   
+               </group>
+            </sheet>
+            <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div>
+        </form>
+    </field>
+ </record>
+    <record id="tarification_action" model="ir.actions.act_window">
+        <field name="name">Liste Tarification</field>
+        <field name="res_model">tarification</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+   
+</odoo>

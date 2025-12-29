@@ -1,0 +1,101 @@
+<odoo>
+    <record id="fournisseur_view_tree" model="ir.ui.view">
+        <field name="name">fournisseur tree</field>
+        <field name="model">fournisseur</field>
+        <field name="arch" type="xml">
+            <tree>
+            
+                <field name="nom_fornisseur"/>
+                <field name="type_fournisseur"/>
+                <field name="adresse"/>
+                <field name="ville"/>
+                <field name="telephone"/>
+                <field name="mail"/>
+                <field name="historique_commande"/>
+                <field name="note"/>
+                
+                
+                 
+            </tree>
+        </field>
+    </record>
+    <record id="fournisseur_view_form" model="ir.ui.view">
+    <field name="name">fournisseur Tree</field>
+    <field name="model">fournisseur</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <div class="oe_title">
+                  <label for="nom_fornisseur"/>
+                    <h3>
+                        <field name="nom_fornisseur" string="Nom fornisseur"/>
+                    </h3>
+                </div>
+                <br/><br/>
+                <notebook>
+                <page string="LES INFORMATIONS">
+                <group>
+                    <group string="INFO.TYPE">
+                        <field name="type_fournisseur" widget="radio" />
+                        <field name="status_fournisseur"/>
+                        
+                    </group>
+                    <group string="INFO.PERSONNEL">
+                        
+                        <field name="ville"/>
+                        <field name="adresse"/>
+                        <field name="telephone"/>
+                         <field name="mail"/>
+                    </group>
+                    <group>
+                      <field name="medicament_ids" widget="many2many_tags"  invisible="type_fournisseur !='medicament' "/>
+                      <field name="equipement_ids" widget="many2many_tags"  invisible="type_fournisseur !='equipement_et_materiel' "/>
+                    </group>
+                    
+                      
+                   
+
+               </group>
+               </page>
+               </notebook>
+                <notebook invisible="type_fournisseur !='medicament' ">
+                 <page string="LES MEDICAMENTS">
+                            <field name="medicament_ids"/>
+                 </page>
+                 
+                 
+             </notebook>
+             <notebook invisible="type_fournisseur !='equipement_et_materiel' ">
+                 <page string="FOURNISSEUR">
+                 <group>
+                   <field name="nom_fornisseur"/>
+                 </group>
+                 </page>
+                 <page string="TYPE">
+                            <group><field name="type_fournisseur"/></group>
+                 </page>
+                 <page string="LES EQUIPEMENTS">
+                            <field name="equipement_ids"/>
+                 </page>
+                 <page string="TELEPHONE">
+                            <group><field name="telephone"/></group>
+                 </page>
+                 
+             </notebook>
+            </sheet>
+              <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+              </div>
+        </form>
+    </field>
+</record>
+
+    
+    <record id="fournisseur_action" model="ir.actions.act_window">
+        <field name="name">Liste fournisseur</field>
+        <field name="res_model">fournisseur</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+   
+</odoo>

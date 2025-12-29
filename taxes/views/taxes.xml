@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vue Form -->
+        <record id="view_taxes_form" model="ir.ui.view">
+            <field name="name">taxes.form</field>
+            <field name="model">taxes</field>
+            <field name="arch" type="xml">
+                <form string="Taxes d'hôpital">
+                    <sheet>
+                       <group string="Taxes">
+                         <group>
+                            <field name="nom"/>
+                            <field name="description"/>
+                            <field name="calcul"/>
+                            
+
+                            <field name="actif" widget="boolean_toggle"/>
+                            
+                        </group>
+                        <group>
+                             
+                                 <field name="type_taxe"/>
+                               
+                                 <field name="montant" invisible="calcul != 'fixe'" class="oe_inline" />
+                                 <field name="pourcentage" invisible="calcul != 'pourcentage'" class="oe_inline"/>
+                                 
+                               
+                                 <separator/>
+
+                            
+                                <field name="portee"/>
+
+                        </group>
+                        
+                       </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vue Liste -->
+        <record id="view_taxes_tree" model="ir.ui.view">
+            <field name="name">taxes.tree</field>
+            <field name="model">taxes</field>
+            <field name="arch" type="xml">
+                <tree string="Taxes d'hôpital">
+                    <field name="nom"/>
+                    <field name="calcul"/>
+                    <field name="actif"/>
+                    <field name="type_taxe"/>
+                    <field name="portee"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_taxes" model="ir.actions.act_window">
+            <field name="name">Taxes d'hôpital</field>
+            <field name="res_model">taxes</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Menu -->
+        
+    </data>
+</odoo>

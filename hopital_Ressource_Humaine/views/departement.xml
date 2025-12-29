@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- <record id="budget_view_tree_inherit" model="ir.ui.view">
+        <field name="name">Budget tree inherit</field>
+        <field name="model">budget</field>
+        <field name="inherit_id" ref="finance_facturation.budget_view_tree"/>
+        <field eval="2" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='nom_budget']" position="before">
+                <field name="id_depte"/>
+            </xpath>
+        </field>
+    </record> 
+    <record id="entree_view_form_inherit" model="ir.ui.view">
+        <field name="name">entree tree</field>
+        <field name="model">entree</field>
+    
+        <field name="inherit_id" ref="finance_facturation.entree_view_form"/>
+        <field eval="2" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='motif']" position="before">
+                <field name="departement_id"/>
+            </xpath>
+        </field>
+    </record>
+        <record id="sortie_view_form_inherit" model="ir.ui.view">
+        <field name="name">sortie tree</field>
+        <field name="model">sortie</field>
+    
+        <field name="inherit_id" ref="finance_facturation.sortie_view_form"/>
+        <field eval="2" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='motif']" position="before">
+                <field name="departement_id"/>
+            </xpath>
+        </field>
+    </record>     
+    <record id="view_budget" model="ir.ui.view">
+        <field name="name">Budget View</field>
+        <field name="model">budget</field>
+        <field name="inherit_id" ref="finance_facturation.budget_view_form"/>
+         <field eval="2" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='montant_dept']" position="after">
+                <field name="id_depte"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_entree" model="ir.ui.view">
+        <field name="name">entree tree</field>
+        <field name="model">entree</field>
+        <field name="inherit_id" ref="finance_facturation.entree_view_tree"/>
+         <field eval="2" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='motif']" position="before">
+                <field name="departement_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_sortie" model="ir.ui.view">
+        <field name="name">sortie tree</field>
+        <field name="model">sortie</field>
+        <field name="inherit_id" ref="finance_facturation.sortie_view_tree"/>
+         <field eval="2" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='motif']" position="before">
+                <field name="departement_id"/>
+            </xpath>
+        </field>
+    </record>     -->
+    <record id="dept_view_tree" model="ir.ui.view">
+        <field name="name">Department Tree</field>
+        <field name="model">departement</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="nom_dept"/>
+                <field name="nom_chef"/>
+                <field name="services"/>
+                <field name="nbr_personne"/>
+                <!-- <field name="budget_allouer"/> -->
+            </tree>
+        </field>
+    </record>
+
+    <record id="department_view_form" model="ir.ui.view">
+        <field name="name">Department Form</field>
+        <field name="model">departement</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="nom_dept"/>
+                        <h3>
+                            <field name="nom_dept"/>
+                        </h3>
+                    </div>
+                    <br/><br/>
+                    <group>
+                        <group>
+                            <field name="nom_chef"/>
+                            <!-- <field name="budget_allouer"/> -->
+                            <field name="services"/>
+                            
+                        </group>
+                        <group>
+                            <field name="nbr_personne"/>
+                        </group>
+                    </group>
+                    <br/><br/>
+                    <notebook>
+                        <page string="LES EMPLOYES">
+                            <field name="ids_employes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="department_action" model="ir.actions.act_window">
+        <field name="name">Liste Departement</field>
+        <field name="res_model">departement</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

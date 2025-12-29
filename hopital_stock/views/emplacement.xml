@@ -1,0 +1,81 @@
+<odoo>
+    <!-- Define a view to display consultations in a tree format -->
+    <record id="emplacement_view_tree" model="ir.ui.view">
+        <field name="name">emplacement Tree</field>
+        <field name="model">emplacement</field>
+        <field name="arch" type="xml">
+            <tree>
+               
+                <field name="nom"/>
+                <field name="type_emplacement"/>
+                <field name="localisation"/>
+            
+                 
+            </tree>
+        </field>
+    </record>
+    <record id="emplacement_view_form" model="ir.ui.view">
+    <field name="name">emplacement form</field>
+    <field name="model">emplacement</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+             
+                <div class="oe_title">
+                  <label for="nom"/>
+                  <br/><br/>
+                    <h1>
+                        
+                        <field name="nom" placeholder="EXEMPLE: Emplacement#1" style="width:50%"/>
+                       
+                     
+                    </h1>
+                </div>
+
+                <br/>
+               <notebook>
+                <page string="LES INFORMATIONS">
+                <group>
+                    <group string="TYPE ET CATEGORIE">
+                        <field name="type_emplacement"/>
+                        <field name="id_fournisseur" invisible="type_emplacement !='fournisseur' "/>
+                        <field name="stock"/>
+                        
+
+                        
+                    </group>
+                    <group string="local">
+                       <field name="des"/>
+                        <field name="localisation"/>
+        
+                    </group>
+                    <group string="Note interne">
+                
+                <field name="note" placeholder="cette note est uniquement à des fins internes"/>
+                </group>
+                    
+               </group>
+               </page>
+              
+               
+               
+               
+               </notebook>
+              
+            
+            </sheet>
+        <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div>
+        </form>
+    </field>
+ </record>
+    
+    <record id="emplacement_action" model="ir.actions.act_window">
+        <field name="name">Liste emplacement</field>
+        <field name="res_model">emplacement</field>
+        <field name="view_mode">tree,form</field>
+       
+    </record>
+</odoo>

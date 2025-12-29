@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_factures,Factures,model_factures,,1,1,1,1
+access_paiement,paiement,model_paiement,,1,1,1,1
+access_budget,budget,model_budget,,1,1,1,1
+access_tarification,tarification,model_tarification,,1,1,1,1
+access_sortie,sortie,model_sortie,,1,1,1,1
+access_entree,entree,model_entree,,1,1,1,1
+
+
+

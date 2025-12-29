@@ -1,0 +1,107 @@
+<odoo>
+    <record id="conge_view_tree" model="ir.ui.view">
+        <field name="name">Liste des congés</field>
+        <field name="model">conge</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="id_emp"/>
+                <field name="type_abscence"/>
+                <field name="date_deb"/>
+                <field name="date_fin"/>
+                <field name="jours" />
+                <field name="remplacant"/>
+                
+                <field name="status" decoration-success="status=='approved'" decoration-danger="status=='rejected'" decoration-info="status in ('draft')" widget="badge"/>
+                <!--<field name="id_dep"/>-->
+                <field name="raison_reject" invisible="status=='approved'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="conge_view_form" model="ir.ui.view">
+        <field name="name">Vue Formulaire conge</field>
+        <field name="model">conge</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Rejecté" bg_color="text-bg-danger" invisible="status != 'rejected'"/>
+                    <widget name="web_ribbon" title="Approuvé" bg_color="text-bg-success" invisible="status != 'approved'"/>
+                    <header>
+                    <field name="status" widget="statusbar"/>
+                    <button name="action_approve" string="Valider" type="object" class="btn btn-success" invisible="status=='approved' or status=='rejected' "/>
+                    <button name="action_reject" string="Annuler" type="object" class="btn btn-danger"  invisible="status=='approved' or status=='rejected'" />
+                    </header>
+                    <br/><br/>
+                    <div class="oe_title">
+                     <label for="id_emp" /><br/><br/>
+                       <h2>
+                           <field name="id_emp" readonly="status=='approved' or status=='rejected'"/>
+                      </h2>  
+                   </div>
+                    
+                 
+                    
+                    <br/><br/>
+                    <notebook>
+                     <page string="LES INFORMATIONS DE CONGE">
+                    <group>
+                        <group string="TYPE">
+                            <field name="type_abscence" readonly="status=='approved' or status=='rejected'"/>
+                            <field name="remplacant" readonly="status=='approved' or status=='rejected'"/>
+                          
+                            
+                           
+
+                            
+                            
+                            
+                        </group>
+                        <group string="INTERVALLE DE CONGE">
+                            <field name="date_deb" 
+                            readonly="status=='approved' or status=='rejected'"
+                            />
+                            <field name="date_fin" readonly="status=='approved' or status=='rejected'"/>
+                            <field name="jours" />
+                            
+                        </group>
+                        <group string="Raison" invisible="status=='approved'">
+                         <field name="raison_reject" />
+                            
+                        </group>
+                    </group>
+                    
+                     
+                  </page>
+                  </notebook> 
+
+                </sheet>
+                <group>
+               <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="message_ids"/>
+                </div>
+                </group>
+
+
+           </form>
+       </field>
+    </record>
+    <data noupdate="1">
+        <record id="ir_cron_delete_conge" model="ir.cron">
+            <field name="name">Delete Conge Records for Testing</field>
+            <field name="model_id" ref="model_Conge"/>
+            <field name="state">code</field>
+            <field name="code">model.delete_year_records()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+            <field name="doall">False</field>
+        </record>
+    </data>
+
+    <record id="conge_action" model="ir.actions.act_window">
+        <field name="name">Liste des congés</field>
+        <field name="res_model">conge</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+</odoo>

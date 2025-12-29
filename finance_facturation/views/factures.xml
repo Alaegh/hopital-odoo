@@ -1,0 +1,125 @@
+<odoo>
+    <data>
+        <record id="seq_factures" model="ir.sequence">
+           <field name="name">Facture Sequence</field>
+           <field name="code">factures_seq</field>
+           <field name="prefix">FACT/</field>
+           <field name="padding">5</field>
+        </record>
+        <!-- <record id="operation_view_tree_inherit" model="ir.ui.view">
+          <field name="name">operation tree inherit</field>
+          <field name="model">operation</field>
+          <field name="inherit_id" ref="hopital_patient.operation_view_form"/>
+          <field eval="2" name="priority"/>
+          <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_id']" position="before">
+                <field name="facture_id"/>
+            </xpath>
+          </field>
+        </record> -->
+        <record id="facture_view_tree" model="ir.ui.view">
+            <field name="name">Factures Tree View</field>
+            <field name="model">factures</field>
+            <field name="arch" type="xml">
+                <tree decoration-danger="status == 'unpaid'">
+                    <field name="date"/>
+                    <field name="reference_fact"/>
+                    
+                    <field name="autre_charge"/>
+                    <field name="mutuelle"/>
+                    <!-- <field name="tva"/> -->
+                    <field name="status" widget="badge" decoration-success="status == 'paid'" decoration-danger="status == 'unpaid'" decoration-warning="status == 'partielle'" optional="show"/>
+                    <field name="total" sum="Total"/>
+                    <field name="mt_facture" sum="Total"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="facture_form_view" model="ir.ui.view">
+            <field name="name">Factures Form View</field>
+            <field name="model">factures</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <widget name="web_ribbon" title="Paid" invisible="status != 'paid'"/>
+                        <widget name="web_ribbon" title="unPaid" bg_color="text-bg-danger" invisible="status != 'unpaid'"/>
+                        <widget name="web_ribbon" title="Partielle" bg_color="text-bg-warning" invisible="status != 'partielle'"/>
+                        <header>
+                            <field name="status" widget="statusbar"/>
+                            <button name="action_paid" string="Payer" type="object" class="btn btn-success" invisible="status == 'paid'"/>
+                        </header>
+                        <div class="oe_title">
+                            <label for="reference_fact"  style="font-size:20px;"/>
+                            <h1>
+                                <field name="reference_fact"  style="width:60%"/>
+                            </h1>
+                            <label for="patient_id"/>
+                            <h3>
+                                <field name="patient_id"/>
+                            </h3>
+                        </div>
+                           <separator/>
+                                                  
+                        <group>
+                        <group name="name" string="Autre information">
+                            <group>
+                                
+                                <!-- <field name="periode"/> -->
+                                <field name="date"/>
+                                <field name="autre_charge"/>
+                            </group>
+                            <group>
+                                <field name="facture_patient_ids" />
+                                <field name="mutuelle"/>
+                                <!-- <field name="tva"/> -->
+                            </group>
+                        </group>
+                            <group string="Paiement">
+                                <field name="paiement" widget="many2many_tags" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Consultation">
+                                <field name="facture_conusltation_ids"/>
+                            </page>
+                            <page string="Operation">
+                                <field name="facture_operation_ids"/>
+                            </page>
+                            <page string="Traitement">
+                                <field name="facture_traitement_ids"/>
+                            </page>
+                            <page string="Analyse">
+                                <field name="facture_analyse_ids"/>
+                            </page>
+                            <page string="Chambre">
+                                <field name="facture_chambre_ids"/>
+                            </page>
+                        </notebook>
+                        <separator/>
+                        <separator/>
+                        <group>
+                            <group class="oe_subtotal_footer">
+                                <field name="mt_ht" class="oe_subtotal_footer_separator" readonly="true" colspan="2"/>
+                                <field name="mt_tva" class="oe_subtotal_footer_separator" readonly="true" colspan="2"/>
+                                
+                                <field name="mt_paid" class="oe_subtotal_footer_separator" readonly="true" invisible="status != 'partielle'"/>
+                                <field name="total" readonly="true" class="oe_subtotal_footer_separator" invisible="status != 'partielle'"/>
+                                <field name="mt_facture" class="oe_subtotal_footer_separator" readonly="true" colspan="2" style="width: 200px; font-size: 22px; font-weight: bold;"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="facture_action" model="ir.actions.act_window">
+            <field name="name">Factures</field>
+            <field name="res_model">factures</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

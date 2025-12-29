@@ -1,0 +1,38 @@
+<odoo>
+    <!-- Define a view to display consultations in a tree format -->
+    <record id="receptioncommande_view_tree" model="ir.ui.view">
+        <field name="name">receptioncommande Tree</field>
+        <field name="model">receptioncommande</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="id_commande"/>
+                <field name="date_commande"/>
+                <field name="date_recep"/>
+                <field name="type_produit"/>
+                <field name="statut" decoration-success="statut=='done'" widget="badge"/>
+                
+                
+              
+                 
+            </tree>
+        </field>
+    </record>
+
+    
+    <record id="receptioncommande_action" model="ir.actions.act_window">
+        <field name="name">Liste reception commande</field>
+        <field name="res_model">receptioncommande</field>
+        <field name="view_mode">tree,form</field>
+       
+    </record>
+
+  <!-- <data>
+   <record id="recu_sequence" model="ir.sequence">
+     <field name="name">recu Seq.</field>
+     <field name="code">recu_seq</field>
+     <field name="prefix">RECU/IN-</field>
+     <field name="padding">5</field>    
+
+    </record>
+  </data> -->
+</odoo>

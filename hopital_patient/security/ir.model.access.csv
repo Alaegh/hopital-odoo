@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_patient,patient,model_patient,,1,1,1,1
+access_consultation,consultation,model_consultation,,1,1,1,1
+access_traitement,traitement,model_traitement,,1,1,1,1
+access_taritement_medicament_line,taritement_medicament_line,model_taritement_medicament_line,,1,1,1,1
+access_historique_consultation,historique_consultation,model_historique_consultation,,1,0,0,0
+access_historique_traitement,historique_traitement,model_historique_traitement,,1,0,0,0
+access_dossierpatient,dossierpatient,model_dossierpatient,,1,1,1,1
+access_appointement,appointement,model_appointement,,1,1,1,1
+
+access_acheter_medicament,acheter_medicament,model_acheter_medicament,,1,1,1,1
+

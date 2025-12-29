@@ -1,0 +1,65 @@
+<odoo>
+    <record id="view_patient_appointment_form" model="ir.ui.view">
+        <field name="name">appointment.form</field>
+        <field name="model">appointment</field>
+        <field name="arch" type="xml">
+            <form string="Demande de Rendez-vous des Patients">
+                <sheet>
+                    <header>
+                      <field name="state" widget='statusbar' />
+                      <button name="action_confirmer" type="object" string="Confirmer"  class="btn-success"/>
+                      <button name="action_ajouter" type="object" string="Ajouter"  class="btn-primary"/>
+                      <button name="action_annuler" type="object" string="Annuler"  class="btn-danger"/>
+                      
+                      <!-- <button name="action_set_to_draft" type="object" string="Réinitialiser" states="cancelled,done" class="btn-secondary"/> -->
+                    </header>
+                    <group>
+                        <group string="Informations Personnelles" col="2">
+                            <field name="patient_nom" colspan="1"/>
+                            <field name="patient_prenom" colspan="1"/>
+                            <field name="email" colspan="1"/>
+                            <field name="phone" colspan="1"/>
+                            <field name="contact_preference" colspan="1"/>
+                        </group>
+                        <group string="Détails du Rendez-vous" col="2">
+                            <field name="medical_department" colspan="1"/>
+                            <field name="appointment_date" colspan="1"/>
+                            <field name="has_previous_appointment" colspan="1"/>
+                            <field name="disease_type" colspan="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="state" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_patient_appointment_tree" model="ir.ui.view">
+        <field name="name">appointment.tree</field>
+        <field name="model">appointment</field>
+        <field name="arch" type="xml">
+            <tree string="Demandes de Rendez-vous">
+                <field name="name"/>
+                <field name="patient_nom"/>
+                <field name="patient_prenom"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="contact_preference"/>
+                <field name="medical_department"/>
+                <field name="appointment_date"/>
+                <field name="has_previous_appointment"/>
+                <field name="disease_type"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_patient_appointment" model="ir.actions.act_window">
+        <field name="name">Demandes de Rendez-vous des Patients</field>
+        <field name="res_model">appointment</field>
+        <field name="view_mode">tree,form</field>
+        
+    </record>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="taxes" name="TAXES"  web_icon="taxes,/opt/odoo17/odoo17/custom-addons/vista_backend_theme/static/images/tax.png"/>
+
+    <menuitem id="menu_taxes_list" name="Liste des Taxes" parent="taxes" action="action_taxes" />
+
+     
+
+</odoo>

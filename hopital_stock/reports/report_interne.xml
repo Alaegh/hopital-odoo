@@ -1,0 +1,171 @@
+<odoo>
+    
+ 
+ <template id="interne_report_template">
+      <t t-call="web.html_container">
+          <t t-foreach="docs" t-as="rec">
+           <head>
+                 <meta charset="UTF-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+                <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous"/>
+                <title>Document</title>
+                
+                <style>
+                    @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&amp;display=swap');
+                    <!-- body {
+                        background: #ccc;
+                        padding: 30px;
+                        font-size: 0.6em;
+                    } -->
+                    .
+
+                    h6 {
+                        font-size: 1em;
+                    }
+
+                    .container {
+                        width: 21cm;
+                        min-height: 29.7cm;
+                    }
+
+                    <!-- .invoice {
+                        background: #fff;
+                        width: 100%;
+                        padding: 50px;
+                    } -->
+
+                    .logo {
+                        width: 4cm;
+                         translate:0 -100px;
+                       
+                    }
+                    
+                    .document-type {
+                        text-align: right;
+                        color: #444;
+                    }
+
+                    .conditions {
+                        font-size: 0.7em;
+                        color: #666;
+                    }
+
+                    .bottom-page {
+                        font-size: 0.7em;
+                    }
+                    .text-right{
+                        margin-right:20px;
+                        float:right;
+                    }
+                    .barcode{
+                        position:relative;
+                        left:40;
+                    }.Status{
+                         font-family: "Merriweather", serif;
+                         font-weight: 300;
+                         font-style: normal;
+                         font-size:1.2em;
+                    }
+                    .col-5{
+                        translate:0 -200px;
+                    }
+                   
+                </style>
+            </head>
+            <!-- Début de la section body -->
+            <body>
+                <div class="container" size="A4">
+                    <div class="invoice">
+                        <div class="row">
+                            <div class="col-7">
+                                <img src="https://marketplace.canva.com/EAFBb6P4OLs/1/0/1600w/canva-red-blue-simple-logo-hbl5vlZh180.jpg" class="logo"/>
+                            </div>
+                            <div class="col-5">
+                                <p class="text-right"></p>
+                                <span class="barcode" t-field="rec.ref" t-options="{'widget':'barcode', 'width':230, 'height':50}" />
+                         </div>
+                        </div>
+                          <div class="row">
+                            <div class="col-7">
+                                <p class="addressMySam">
+                                    <strong>Hopital Alae Ben Abdellah</strong><br/>
+                                    8 avenue Hassan 2<br/>
+                                    81150 addarissa
+                                </p>
+                            </div>
+                            <div class="col-5">
+                                <br/><br/><br/>
+                                <p class="addressDriver" style="margin-right:200px">
+                                    <div><strong>Emplacement Source:</strong> <t t-esc="rec.emplacement_source.nom"/></div><br/>
+                                    <strong>Emplacement Destination:</strong><t t-esc="rec.emplacement_dest.nom"/><br/>
+                                    <strong>Type Produit:</strong><t t-esc="rec.type_produit"/><br/>
+                                    
+                                </p>
+                            </div>
+                        </div>
+                        <br/>
+                        <br/>
+                        <h6>Le transfert <strong><t t-esc="rec.ref" /></strong> est fait au date<span> <t t-esc="rec.date" /></span></h6>
+                        <br/>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    
+                                    <th>Medicament</th>
+                                    <th>Quantité</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="rec.ids_internal" t-as="line">
+                                    <tr>
+                                        
+                                         <td>
+                                         <span><t t-esc="line.id_medicament.nom"/></span>
+                                       </td>
+                                  
+                                        <td> <span><t t-esc="line.quantite"/></span> </td>
+                                        
+                                    </tr>
+                                     </t>
+                                    <tr>
+                                    
+                                   
+                                    
+                                        <td style="text-align:right"><strong>Statut:</strong></td>
+                                        <td ><t t-esc="rec.statut"/></td>
+                                    </tr>
+                               
+                            </tbody>
+                        </table>
+                        <br/><br/>
+                        <!-- Pied de page de la facture ici -->
+                        
+                        
+
+                        <p class="bottom-page text-right">
+                            Hopital Alae Ben Abdellah SAS - N° SIRET 81754802700017 RCS ALBI<br/>
+                            8, avenue de la Martelle - 81150 TERSSAC 06 32 97 00 22 - www.mysam.fr<br/>
+                            Code APE 6312Z - N° TVA Intracom. FR 63 817548027<br/>
+                            <!--IBAN FR76 1470 7034 0031 4211 7882 825 - SWIFT CCBPFRPPMTZ-->
+                        </p>
+                        
+                    </div>
+                </div>
+            </body>
+                   
+            <!-- Fin de la section body -->
+       </t>
+    </t>
+</template>
+
+<record id="interne_report" model="ir.actions.report">
+    <field name="name">interne PDF</field>
+    <field name="model">interne</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="binding_model_id" ref="model_interne"/>
+    <field name="binding_type">report</field>
+    <field name="report_name">hopital_stock.interne_report_template</field>
+</record>
+
+</odoo>

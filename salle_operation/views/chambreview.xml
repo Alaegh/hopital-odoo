@@ -1,0 +1,91 @@
+<odoo>
+    <!-- Tree View for Chambre -->
+    <record id="chambre_view_tree" model="ir.ui.view">
+        <field name="name">Vue Liste Chambre</field>
+        <field name="model">chambre</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="status_occupation == 'nettoyage'" decoration-success="status_occupation == 'libre'" decoration-warning="status_occupation == 'occupee'">
+                <field name="nom_chambre"/>
+                <field name="etage"/>
+                <field name="capacite"/>
+                <field name="status_occupation"/>
+                <field name="equipement"/>
+                <field name="type_chambre"/>
+                <field name="id_dep"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View for Chambre -->
+    <record id="chambre_view_form" model="ir.ui.view">
+        <field name="name">Vue Formulaire Chambre</field>
+        <field name="model">chambre</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="nom_chambre"/>
+                        <h1>
+                            <field name="nom_chambre" class="oe_inline"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="id_dep" string="Département"/>
+                            <field name="etage" string="Étage"/>
+                            <field name="capacite" string="Capacité"/>
+                            <field name="place_restant" />
+                        </group>
+                        <group>
+                            <field name="status_occupation" string="Statut d'occupation"/>
+                            <field name="type_chambre" string="Type de chambre"/>
+                            <field name="prix_chambre" />
+                            <field name="equipement" string="Équipement"/>
+                        </group>
+                    </group>
+                    <notebook>
+                    <page string="Patient">
+                        <field name="id_pat">
+                            <tree>
+                                        <field name="id_pat"/>
+                                        
+                                        
+
+                            </tree>
+                        </field>
+                    </page>
+                    <page string="EQUIPEMENTS">
+                        <field name="equipement_ids"  >
+                             
+                             <tree editable="bottom" >
+                                  <field name="equipement_id"/>
+                                  <field name="quantity"/>
+                                  <field name="emplacement_id"/>
+                                  <field name="type_emp"/>
+                                  <field name="quantite_equipement"/>
+ 
+                                  
+                             </tree>
+                             
+                        </field>
+                 </page>
+                 
+              </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="message_ids"/>
+                </div>
+                
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for Chambre -->
+    <record id="chambre_action" model="ir.actions.act_window">
+        <field name="name">Liste Chambre</field>
+        <field name="res_model">chambre</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

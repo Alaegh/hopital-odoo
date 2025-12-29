@@ -1,0 +1,23 @@
+<odoo>
+  <record id="ajuster_quantite_wizard_form" model="ir.ui.view">
+    <field name="name">ajuster_quantite_wizard form</field>
+    <field name="model">ajuster_quantite_wizard</field>
+    <field name="arch" type="xml">
+       <form>
+         <group>
+             <field name="emplacement_id"/>
+             <field name="quantite"/>
+         </group>
+           <footer>
+              <button name="action_confirmer" string="Confirmer" type="object" class="btn btn-primary"/>
+              <button string="Annuler" special="cancel" class="btn btn-danger"/>
+           </footer>
+       </form>
+   </field>
+  </record>
+   <record id="ajuster_quantite_wizard_action" model="ir.actions.act_window">
+      <field name="name">Ajuster quantite</field>
+      <field name="res_model">ajuster_quantite_wizard</field>
+      <field name="target">new</field>
+   </record>
+</odoo>

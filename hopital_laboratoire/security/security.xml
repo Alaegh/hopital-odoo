@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <record id="laboratoire_category" model="ir.module.category">
+    <field name="name">Laboratoire associé</field>  </record>
+
+  <record id="laboratoire_manager_group" model="res.groups">
+    <field name="name">Laboratoire manager</field>
+    <field name="category_id" ref="hopital_laboratoire.laboratoire_category"/>  </record>
+
+  <record id="laboratoire_user_group" model="res.groups">
+    <field name="name">Laboratoire users</field>
+    <field name="category_id" ref="hopital_laboratoire.laboratoire_category"/>  </record>
+
+  <record id="laboratoire_ibn_sina_group" model="res.groups">
+    <field name="name">Laboratoire Ibn Sina</field>
+    <field name="category_id" ref="hopital_laboratoire.laboratoire_category"/>
+  </record>
+  <record id="laboratoire_Amal_group" model="res.groups">
+    <field name="name">Laboratoire Al Amal</field>
+    <field name="category_id" ref="hopital_laboratoire.laboratoire_category"/>
+  </record>
+  <record id="laboratoire_biotech_group" model="res.groups">
+    <field name="name">Laboratoire BioTech Maroc</field>
+    <field name="category_id" ref="hopital_laboratoire.laboratoire_category"/>
+  </record>
+  <record id="laboratoire_innovlab_group" model="res.groups">
+    <field name="name">Laboratoire InnovLab Maroc</field>
+    <field name="category_id" ref="hopital_laboratoire.laboratoire_category"/>
+  </record>
+  
+  <record id="acl_laboratoire_ibn_sina_group" model="ir.model.access">
+    <field name="name">access_demande_analyse_ibn_sina_group</field>
+    <field name="model_id" ref="hopital_laboratoire.model_demande_analyse"/>
+    <field name="group_id" ref="laboratoire_ibn_sina_group"/>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_write" eval="True"/>
+    <field name="perm_create" eval="True"/>
+    <field name="perm_unlink" eval="False"/>
+ </record>
+
+<!-- ACL for Laboratoire Al Amal Group -->
+ <record id="acl_laboratoire_amal_group" model="ir.model.access">
+    <field name="name">access_demande_analyse_amal_group</field>
+    <field name="model_id" ref="hopital_laboratoire.model_demande_analyse"/>
+    <field name="group_id" ref="laboratoire_Amal_group"/>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_write" eval="True"/>
+    <field name="perm_create" eval="True"/>
+    <field name="perm_unlink" eval="False"/>
+ </record>
+
+<!-- ACL for Laboratoire BioTech Maroc Group -->
+ <record id="acl_laboratoire_biotech_group" model="ir.model.access">
+    <field name="name">access_demande_analyse_biotech_group</field>
+    <field name="model_id" ref="hopital_laboratoire.model_demande_analyse"/>
+    <field name="group_id" ref="laboratoire_biotech_group"/>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_write" eval="True"/>
+    <field name="perm_create" eval="True"/>
+    <field name="perm_unlink" eval="False"/>
+ </record>
+
+<!-- ACL for Laboratoire InnovLab Maroc Group -->
+ <record id="acl_laboratoire_innovlab_group" model="ir.model.access">
+    <field name="name">access_demande_analyse_innovlab_group</field>
+    <field name="model_id" ref="hopital_laboratoire.model_demande_analyse"/>
+    <field name="group_id" ref="laboratoire_innovlab_group"/>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_write" eval="True"/>
+    <field name="perm_create" eval="True"/>
+    <field name="perm_unlink" eval="False"/>
+ </record>
+  <record id="doctor_group_id" model="res.groups">
+    <field name="name">Doctors</field>
+    
+  </record>
+
+
+
+
+
+
+
+
+ <record id="demande_rule_by_laboratoire" model="ir.rule">
+    <field name="name">demande.by.laboratoire</field>
+    <field name="model_id" ref="hopital_laboratoire.model_demande_analyse"/>
+    <field name="domain_force">
+        [
+        '|',
+        ('create_uid', '=', user.id),
+        ('laboratoire_id.nom_laboratoire', 'in', [group.name for group in user.groups_id])
+        ]
+    </field>
+    <field name="groups" eval="[
+        (4, ref('laboratoire_ibn_sina_group')),
+        (4, ref('laboratoire_Amal_group')),
+        (4, ref('laboratoire_biotech_group')),
+        (4, ref('laboratoire_innovlab_group'))
+    ]"/>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_write" eval="True"/>
+    <field name="perm_create" eval="True"/>
+    <field name="perm_unlink" eval="False"/>
+ </record>
+
+  <record id="echantillon_rule_by_laboratoire" model="ir.rule">
+    <field name="name">echantillon.by.laboratoire</field>
+    <field name="model_id" ref="hopital_laboratoire.model_echantillon"/>
+    <field name="domain_force">
+        [('create_uid', '=', user.id)]
+    </field>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_write" eval="True"/>
+    <field name="perm_create" eval="True"/>
+    <field name="perm_unlink" eval="True"/>
+  </record>
+
+
+
+
+
+
+
+
+
+
+
+ <record id="demande_rule_by_test_analyse" model="ir.rule">
+    <field name="name">Test Analyse: Access by Demand Creator and Laboratory Group</field>
+    <field name="model_id" ref="hopital_laboratoire.model_test_analyse"/>
+    <field name="domain_force">[
+        '|',
+        ('demande_id.create_uid', '=', user.id),
+        ('laboratoire_id.groups_id', 'in', user.groups_id.ids)
+    ]</field>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_write" eval="False"/>
+    <field name="perm_create" eval="False"/>
+    <field name="perm_unlink" eval="False"/>
+</record>
+  
+
+
+</odoo>

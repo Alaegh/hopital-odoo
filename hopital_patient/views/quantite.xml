@@ -1,0 +1,56 @@
+<odoo>
+    <record id="taritement_medicament_line_view_tree" model="ir.ui.view">
+        <field name="name">taritement_medicament_line tree</field>
+        <field name="model">taritement_medicament_line</field>
+        <field name="arch" type="xml">
+            <tree>
+            
+                <field name="medicament_id"/>
+                <field name="quantity"/>
+               
+                
+                
+
+
+               
+                    
+            </tree>
+        </field>
+    </record>
+    <record id="quantite_view_form" model="ir.ui.view">
+    <field name="name">Receptionist tree</field>
+    <field name="model">taritement_medicament_line</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+             
+                <group>
+                    <group>
+                        <field name="medicament_id"/>
+                       
+                     
+                        
+                        
+                    </group>
+                    <group>
+                       
+                        <field name="quantity"/>
+                     
+                        
+                        
+                    </group>
+                  
+               </group>
+      
+            </sheet>
+              
+        </form>
+    </field>
+ </record>
+    <record id="taritement_medicament_line_action" model="ir.actions.act_window">
+        <field name="name">Liste taritement_medicament_line</field>
+        <field name="res_model">taritement_medicament_line</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+   
+</odoo>

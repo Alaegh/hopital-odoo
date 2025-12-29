@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="laboratoire" name="Laboratoire" web_icon="hopital_laboratoire,/opt/odoo17/odoo17/custom-addons/vista_backend_theme/static/images/laboratory-equipment.png"/>
+
+    <menuitem id="laboratoire_menu" name="Laboratoire" parent="laboratoire" action="laboratoire_action"/>
+    <menuitem id="test_analyse_menu" name="Test-Analyse" parent="laboratoire" action="test_analyse_action"/>
+    <menuitem id="demande_analyse_menu" name="Demande-Analyse" parent="laboratoire" action="action_demande"/>
+    <menuitem id="echantillon_menu" name="Echantillon" parent="laboratoire" action="echantillon_action"/>
+    <menuitem id="planning_menu" name="Planning" parent="laboratoire" action="planning_action"/>
+</odoo>

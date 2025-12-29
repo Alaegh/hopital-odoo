@@ -1,0 +1,90 @@
+<odoo>
+    <record id="patient_view_tree" model="ir.ui.view">
+        <field name="name">patient tree</field>
+        <field name="model">patient</field>
+        <field name="arch" type="xml">
+            <tree>
+            
+                <field name="nom_pat"/>
+                <field name="prenom_pat"/>
+                <field name="sexe"/>
+                <field name="date_entree"/>
+                <field name="type_maladie"/>
+                <field name="type_blood" optional="hide"/>
+                <field name="CIN"/>
+                <field name="telephone"/>
+                <field name="ville"/>
+                <field name="email"/>
+                <field name="situation_fami" />
+                <field name="duree_soignage" optional="hide"/>
+                <field name="assurance" optional="hide"/>
+                <field name="etat_patient"/>
+            
+                    
+            </tree>
+        </field>
+    </record>
+    <record id="patient_view_form" model="ir.ui.view">
+    <field name="name">patient form</field>
+    <field name="model">patient</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+             
+
+                
+                <notebook>
+                <page string="LES INFORMATIONS">
+                
+                <group string="PATIENT">
+                 <br/><br/>
+                    <group>
+                        <field name="prenom_pat"/>
+                        <field name="sexe"/>
+                        <field name="adresse"/>
+                         <field name="date_naissance" />
+                         <field name="situation_fami" />
+                         <field name="email"/>
+                          <field name="date_entree"/>
+                        <field name="duree_soignage"/>
+                        <field name="etat_patient"/>
+                        
+                        
+                       
+
+                    </group>
+                    <group>
+                        <field name="nom_pat"/>
+                        <field name="CIN"/>
+                         <field name="ville"/>
+                         <field name="age" />
+                        <field name="telephone"/>
+                       <field name="type_maladie"/>
+                        <field name="date_sortie"/>
+                        <field name="type_blood"/>  
+                        <field name="assurance"/>
+                        
+                    </group>
+                    <group>
+                    </group>
+               </group>
+                
+              </page>
+             </notebook>
+            </sheet>
+            
+
+              <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div>
+        </form>
+    </field>
+ </record>
+    <record id="patient_action" model="ir.actions.act_window">
+        <field name="name">Liste patient</field>
+        <field name="res_model">patient</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+   
+</odoo>

@@ -1,0 +1,10 @@
+<odoo>
+ <record id="RH_category" model="ir.module.category">
+   <field name="name">Role</field>
+ </record>
+ <record id="RH_group" model="res.groups">
+   <field name="name">Responsable RH</field>
+   <field name="category_id" ref="hopital_Ressource_Humaine.RH_category"/>
+ </record>
+
+</odoo>

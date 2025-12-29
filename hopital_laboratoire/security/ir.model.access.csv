@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_test_analyse,test_analyse,model_test_analyse,,1,1,1,1
+access_laboratoire,laboratoire,model_laboratoire,,1,1,1,1
+access_demande_analyse,demande_analyse,model_demande_analyse,,1,1,1,1
+access_planning,planning,model_planning,,1,1,1,1
+access_echantillon,echantillon,model_echantillon,laboratoire_manager_group,1,1,1,1
+
+

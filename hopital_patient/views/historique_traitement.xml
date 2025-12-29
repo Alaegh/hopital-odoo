@@ -1,0 +1,27 @@
+<odoo>
+    <record id="historique_traitement_view_tree" model="ir.ui.view">
+        <field name="name">historique_traitement Tree</field>
+        <field name="model">historique_traitement</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="statut=='cancelled'">
+                <field name="ref"/>
+                <field name="id_pat"/>
+                <field name="docteur"/>
+                <field name="date"/>
+                <field name="date_movement"/>
+
+                <field name="statut" decoration-success="statut=='done'" decoration-danger="statut=='cancelled'" decoration-info="statut in ('brouillon','confirmer')" widget="badge"/>
+
+            </tree>
+        </field>
+    </record>
+
+    
+    <record id="historique_traitement_action" model="ir.actions.act_window">
+        <field name="name">Liste historique traitement</field>
+        <field name="res_model">historique_traitement</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+</odoo>

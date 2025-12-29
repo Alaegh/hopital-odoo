@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="finance_facturation" name="Finance et Facturation" web_icon="finance_facturation,/opt/odoo17/odoo17/custom-addons/vista_backend_theme/static/images/facture-dachat.png"/>
+
+     <menuitem id="model_fact"  name="Facturation" parent="finance_facturation"/>
+     <menuitem id="model_facture"  name="Factures" parent="model_fact" action="facture_action"/>
+     <menuitem id="model_paie"  name="Paiement" parent="model_fact" action="paiement_action"/>
+     <menuitem id="model_bud"  name="Budget" parent="finance_facturation" action="budget_action"/>
+     <menuitem id="model_tarif"  name="tarification" parent="finance_facturation" action="tarification_action"/>
+     <menuitem id="model_sort"  name="Sortie" parent="finance_facturation" action="sortie_action"/>
+     <menuitem id="model_entr"  name="Entree" parent="finance_facturation" action="entree_action"/>
+     
+
+</odoo>

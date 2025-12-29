@@ -1,0 +1,78 @@
+<odoo>
+    <record id="conge_abscence_view_tree" model="ir.ui.view">
+        <field name="name">Vue Liste d'abscence</field>
+        <field name="model">conge_abscence</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="id_emp"/>
+                <field name="type_abscence"/>
+                <field name="date_deb"/>
+                <field name="date_fin"/>
+                <field name="duree"/>
+                <!--<field name="id_dep"/>-->
+            </tree>
+        </field>
+    </record>
+    <record id="conge_abscence_view_form" model="ir.ui.view">
+        <field name="name">Vue Formulaire d'abscence</field>
+        <field name="model">conge_abscence</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="id_emp"/>
+                        <h2>
+                            <field name="id_emp"/>
+                        </h2>
+                    </div>
+                    <br/><br/>
+                    <notebook>
+                    <page string="Détails d'abscence">
+                    <group>
+                        <group string="TYPE">
+                            <!--<field name="id_dep"/>-->
+                            <field name="type_abscence" />
+                            <field name="Raison"  invisible="type_abscence =='abscence'"/>
+                            <field name="date_deb" />
+                        </group >
+                        <group string="DUREE ET SOMME D'ABSCENCE">
+                            <field name="duree" />
+                            <field name="date_fin"/>
+                           <field name="absc"/>
+                        </group>
+                    </group>
+                    </page>
+                    </notebook>
+                    <br/>
+                      
+                   
+
+                </sheet>
+                <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div>
+               <br/><br/>
+               
+            </form>
+        </field> 
+    </record>
+    <record id="conge_abscence_action" model="ir.actions.act_window">
+        <field name="name">Liste d'abscence</field>
+        <field name="res_model">conge_abscence</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+    <data noupdate="1">
+        <record id="ir_cron_delete_conge_abscence" model="ir.cron">
+            <field name="name">Delete Conge Abscence Records for Testing</field>
+            <field name="model_id" ref="model_conge_abscence"/>
+            <field name="state">code</field>
+            <field name="code">model.delete_monthly_records()</field>
+            <field name="interval_number">10</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+            <field name="doall">False</field>
+        </record>
+    </data>
+</odoo>

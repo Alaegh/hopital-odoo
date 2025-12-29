@@ -1,0 +1,8 @@
+<odoo>
+
+    <record id="receptioniste_operation" model="res.groups">
+        <field name="name">Operation Manager</field>
+    </record>
+    
+
+</odoo>

@@ -1,0 +1,15 @@
+<odoo>
+    <menuitem id="Gestion_Patient" name="Gestion Patient" web_icon="hopital_patient,static/images/patient44.png" groups="receptionniste_group,docteur_group,vendeur_group"/>
+    <menuitem id="patient_menu" name="Patients" parent="Gestion_Patient"/>
+    <menuitem id="examen_menu" name="Examens" parent="Gestion_Patient" />
+    <menuitem id="rapport_menu" name="Historique" parent="Gestion_Patient"/>
+    <menuitem id="listepatient_menu" name="Liste Patient" parent="patient_menu"  action="patient_action" groups="receptionniste_group"/>
+    <menuitem id="rendez_menu" name="Les Rendez-vous" parent="examen_menu"  action="Rendez_vous_action" groups="receptionniste_group"/>
+    <!-- <menuitem id="operation_menu" name="Operation" parent="examen_menu"  action="operation_action" groups="docteur_group"/> -->
+    <menuitem id="consultation_menu" name="Consultation" parent="examen_menu"  action="consultation_action" groups="docteur_group"/>
+    <menuitem id="traitement_menu" name="Traitement" parent="examen_menu"  action="traitement_action" groups="docteur_group" />
+    <menuitem id="historique_consultation_menu" name="Historique Consultation" parent="rapport_menu"  action="historique_consultation_action" groups="docteur_group"/>
+    <menuitem id="historique_traitement_menu" name="Historique Traitement" parent="rapport_menu"  action="historique_traitement_action" groups="docteur_group"/>
+    <menuitem id="dossier_menu" name="Dossiers Patients" parent="patient_menu"  action="dossierpatient_action" groups="receptionniste_group"/>
+    <menuitem id="acheter_menu" name="Vender medicament" parent="patient_menu"  action="acheter_medicament_action" />
+</odoo> 

@@ -1,0 +1,141 @@
+<odoo>
+     <record id="seq_analyse_order" model="ir.sequence">
+        <field name="name">Analyzes</field>
+        <field name="code">test_analyse</field>
+        <field name="prefix">AT/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="dossier_view_form_inherit" model="ir.ui.view">
+        <field name="name">dossierForm Inherit</field>
+        <field name="model">dossierpatient</field>
+        <field name="inherit_id" ref="hopital_patient.dossier_view_form"/>
+        <field eval="2" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='test']" position="after">
+                <page string="ANALYSE" >
+                    <field name="id_test_analyse"/>
+                </page>
+            </xpath>
+        </field>
+   </record>
+    <record id="test_analyse_view_tree" model="ir.ui.view">
+        <field name="name">test_analyse tree</field>
+        <field name="model">test_analyse</field>
+        <field name="arch" type="xml">
+        
+            <tree>
+                <field name="etat_demande" widget="priority" class="mr-3"/>
+                <field name="date_test"/>
+                <field name="refa" />
+                <field name="laboratoire"/>
+                <field name="id_pat"/>
+                <field name="demande_id"/>
+                <field name="type_analyse" />
+                <field name="prelevement"/>
+                <field name="valeur_trouver" />
+                <field name="valeur_ref"/>
+                <field name="unite" />
+                <field name="resultat" optional="hide"/>
+                
+                <field name="description" optional="hide"/>
+                <field name="medecin_demande_test"/>
+                <field name="etat_analyse"  widget="badge" decoration-success="etat_analyse == 'termine'" decoration-info="etat_analyse == 'en_cours'" decoration-danger="etat_analyse == 'annule'" optional="show"/>
+                
+                
+                <!-- <field name="laboratoire"/> -->
+                
+                    
+            </tree>
+        </field>
+    </record>
+    <record id="test_analyse_view_form" model="ir.ui.view">
+      <field name="name">test_analyse tree</field>
+      <field name="model">test_analyse</field>
+      <field name="arch" type="xml">
+          <form>
+              <sheet>
+              <header>
+   <field name="etat_analyse" widget="statusbar"/>
+   
+   <button name="action_termine" string="Terminé" type="object" class="btn btn-success" invisible="etat_analyse=='termine'"/>
+   <button name="action_annule" string="Annulé" type="object" class="btn btn-danger" confirm="test" invisible="etat_analyse=='annule'"/>
+
+
+
+              </header>
+               <header>
+   
+   
+   
+
+
+
+              </header>
+                   <div class="oe_title">
+                        <label for="refa" style="font-size:20px;"/><br/><br/>
+                            <h1>
+                              <field name="etat_demande" widget="priority" class="mr-3" style="margin-right:20px;"/>  
+                              <field name="refa" style="width:60%"/>
+                            </h1>  
+                        
+                        
+                    </div>
+                    <br/><br/>
+                  <div class="oe_title">
+                      <label for="id_pat"/>
+                        <h1>
+                        
+                        <field name="id_pat"/>
+                        </h1>
+                        <label for="laboratoire"/>
+                        <h3>
+                        
+                        
+                        <field name="laboratoire"/>
+                        </h3>
+                        <label for="demande_id"/>
+                        <h3>
+                        
+                        <field name="demande_id"/>
+                        </h3>
+                  </div>
+                  <br/><br/>
+                  <group>
+                 
+                       <group>
+                          
+                        <field name="etat_analyse" invisible="1" />
+                          <field name="dossier_id"/>
+                           <field name="prelevement"/>
+                          <field name="valeur_trouver"/>
+                          <field name="unite"/>
+                          <field name="description"/>
+                       </group>
+                        <group>
+                        
+                           <field name="resultat"/>
+                           <field name="valeur_ref"/>
+                           <field name="date_test"/>
+                           <field name="medecin_demande_test"/>
+                           <field name="prix_analyse" />
+                           <field name="type_analyse" />
+                           
+                        </group>
+                   
+                    </group>
+            </sheet>
+            <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div>
+        </form>
+    </field>
+ </record>
+    <record id="test_analyse_action" model="ir.actions.act_window">
+        <field name="name">Liste test_analyse</field>
+        <field name="res_model">test_analyse</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+   
+</odoo>

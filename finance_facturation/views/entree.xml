@@ -1,0 +1,56 @@
+<odoo>
+    <record id="entree_view_tree" model="ir.ui.view">
+        <field name="name">entree tree</field>
+        <field name="model">entree</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date"/>
+                <field name="departement_id"/>
+                <field name="montant" sum="Total"/>
+                <!-- <field name="motif"/> -->
+                
+                
+                
+                
+             
+                  
+            </tree>
+        </field>
+    </record>
+    <record id="entree_view_form" model="ir.ui.view">
+    <field name="name">entree tree</field>
+    <field name="model">entree</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                
+                <group>
+                    <group>
+                        <field name="departement_id"/>
+
+                        <field name="motif"/>
+                
+                        <field name="montant"/>
+                        
+                    </group>
+                    <group>
+                        <field name="date"/>
+                    </group>
+                   
+               </group>
+            </sheet>
+            <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div>
+        </form>
+    </field>
+ </record>
+    <record id="entree_action" model="ir.actions.act_window">
+        <field name="name">Liste entree</field>
+        <field name="res_model">entree</field>
+        <field name="context">{'group_by':['departement_id']}</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+   
+</odoo>

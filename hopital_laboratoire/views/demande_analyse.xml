@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_analyse" model="ir.sequence">
+           <field name="name">analyse Sequence</field>
+           <field name="code">analyse_seq</field>
+           <field name="prefix">DA/</field>
+           <field name="padding">5</field>
+    </record>
+    <record id="consultation_view_form_inherit" model="ir.ui.view">
+        <field name="name">Consultation Form Inherit</field>
+        <field name="model">consultation</field>
+        <field name="inherit_id" ref="hopital_patient.consultation_view_form"/>
+        <field eval="2" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='cons']" position="after">
+                <page string="Analyse" invisible="statut=='brouillon' ">
+                    <field name="demande_analyse_ids"/>
+                </page>
+            </xpath>
+        </field>
+   </record>
+    <record id="demande_view_tree" model="ir.ui.view">
+        <field name="name">Demande Tree View</field>
+        <field name="model">demande_analyse</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="etat_demande" widget="priority" class="mr-3"/>
+                <field name="reference_da"/>
+                <field name="datedemande"/>
+                <field name="doctor_id" />
+                <field name="patient_id" />
+                <field name="raison"/>
+                
+                <field name="etat_selection" widget="badge" decoration-success="etat_selection == 'confirmer'" decoration-info="etat_selection == 'draft'" decoration-danger="etat_selection == 'annule'" optional="show"/>
+                <field name="echantillon_status" />
+
+                
+                
+                
+            </tree>
+        </field>
+    </record>
+    
+    <record id="demande_view_form" model="ir.ui.view">
+        <field name="name">Demande Form View</field>
+        <field name="model">demande_analyse</field>
+        <field name="arch" type="xml">
+            <form string="Demande Analyses">
+
+                <sheet>
+                    <header>
+                       
+                       <field name="etat_selection" widget="statusbar"/>
+                       
+                       <button name="action_confirmer" string="Confirmer" type="object" class="btn btn-success"/>
+                       <button name="action_annuler" string="Annuler" type="object" class="btn btn-danger"/>
+                       
+
+
+
+                    </header>
+                    <div class="oe_title">
+                            
+                            <label for="reference_da" style="font-size:20px;"/><br/><br/>
+                            <h1>
+                              <field name="etat_demande" widget="priority" class="mr-3" style="margin-right:20px;"/>  
+                              <field name="reference_da" style="width:60%"/>
+                            </h1>  
+                   
+                            <br/><br/>
+                            <label for="patient_id"/>
+                            <h2>
+                                <field name="patient_id"/>
+                            </h2>
+                            <br/>
+                            <label for="doctor_id"/>
+                            <h3>
+                                <field name="doctor_id"/>
+                            </h3>
+                            <br/>
+                            <label for="laboratoire_id"/>
+                            <h3>
+                                
+                                <field name="laboratoire_id"/>
+                            </h3>
+                            <br/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="raison"/>
+                            
+                            <field name="etat_demande"/> 
+                        </group>
+                        <group>
+                            
+                            <field name="echantillon_status" />
+                            
+                            
+                        </group> 
+                    </group>
+                    <div invisible="echantillon_status==False" class="alert alert-warning alert-dismissible fade show" role="alert">
+                          <strong>WARNING!!!</strong> Echantillon est demander. Veuillez ajouter Planning. C'EST OBLIGATOIRE
+                
+                       </div>
+                    <notebook>
+                            <page string="Laboratoire Information" invisible="laboratoire_id==False">
+                             <group>
+                                <group string="Laboratoire Details">
+                                    <field name="laboratoire_id"/>
+                                    <field name="nom_laboratoire"/>
+                                    <field name="adresse"/>
+                                    <field name="telephone"/>
+                                    <field name="ville"/>
+                                    <field name="mail"/>
+                                    
+                                </group>
+                                <group string="Autre Details">
+                                    <field name="specialite"/>
+                                    <field name="equipement_dispo"/>
+                                    <field name="horaire_ouverture"/>
+                                </group>
+                             </group>
+                            </page>
+                            <page string="Echantillon" invisible="echantillon_status == False">
+                                <field name="echantillon_id">
+                                  <tree editable="bottom">
+                                    <field name="demande_id" readonly="True" />
+                                    <field name="date_prelevement" readonly="False"/>
+                                    
+                                    
+                                    </tree>
+                                </field>    
+                            </page>
+                            
+                        </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="action_demande" model="ir.actions.act_window">
+        <field name="name">Demande Analyses</field>
+        <field name="res_model">demande_analyse</field>
+        <field name="view_mode">tree,form</field> 
+    </record>
+</odoo>
